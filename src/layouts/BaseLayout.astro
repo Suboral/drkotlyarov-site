@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+const { title = "Агробиовит — решения для растений", description = "Каталог препаратов и проверенные рекомендации для сада и огорода." } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f7f1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/">АГРО<span>БИОВИТ</span></a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="/shop/">Препараты</a>
+          <a href="/guides/">Схемы ухода</a>
+          <a href="/about/">О бренде</a>
+          <a href="/where-buy/">Где купить</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div class="wrap">Материалы сайта проходят редакционную проверку. Всегда сверяйтесь с действующей этикеткой препарата.</div>
+    </footer>
+  </body>
+</html>
