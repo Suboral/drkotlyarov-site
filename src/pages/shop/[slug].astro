@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const products = Object.values(import.meta.glob("../../content/products/*.json", { eager: true, import: "default" }));
 export function getStaticPaths() {
+  const products = Object.values(import.meta.glob("../../content/products/*.json", { eager: true, import: "default" }));
   return products
     .filter((product) => product.status !== "hidden")
     .map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -22,8 +22,23 @@ const { product } = Astro.props;
       {product.sections?.map((section) => (
         <section>
           <h2 style="font-size:1.8rem">{section.heading}</h2>
-          {section.text && <p>{section.text}</p>}
-          {section.items?.length > 0 && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+          {section.type === "text" && <p>{section.text}</p>}
+          {section.type === "facts" && <ul>{section.items?.map((item) => <li>{item}</li>)}</ul>}
+          {section.type === "table" && (
+            <div style="overflow-x:auto">
+              <table>
+                <tbody>
+                  {section.items?.map((row) => <tr><th scope="row">{row.parameter}</th><td>{row.value}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.type === "document" && (
+            <>
+              {section.text && <p>{section.text}</p>}
+              {section.file && <p><a href={section.file}>Открыть документ</a></p>}
+            </>
+          )}
         </section>
       ))}
     </div>
