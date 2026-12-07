@@ -1,0 +1,52 @@
+name: Build and deploy staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beget-staging
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Install SFTP password helper
+        run: sudo apt-get update && sudo apt-get install -y sshpass
+
+      - name: Upload to the staging document root
+        env:
+          SSHPASS: ${{ secrets.BEGET_SFTP_PASSWORD }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.BEGET_SFTP_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSHPASS" || { echo "Missing BEGET_SFTP_PASSWORD secret"; exit 1; }
+          test -n "$SFTP_KNOWN_HOSTS" || { echo "Missing BEGET_SFTP_KNOWN_HOSTS secret"; exit 1; }
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 700 "$HOME/.ssh"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          printf 'put -r dist/* .\n' | sshpass -e sftp \
+            -oBatchMode=no \
+            -oStrictHostKeyChecking=yes \
+            -oUserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -P 22 argensa_GPT@argensa.beget.tech
