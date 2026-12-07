@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const products = Object.values(import.meta.glob("../../content/products/*.json", { eager: true, import: "default" }));
+export function getStaticPaths() {
+  return products
+    .filter((product) => product.status !== "hidden")
+    .map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+---
+<BaseLayout title={`${product.title} — Агробиовит`} description={product.summary}>
+  <article class="wrap product-page">
+    <div class="breadcrumb"><a href="/shop/">Каталог препаратов</a> / {product.title}</div>
+    <div class="eyebrow">{product.category || "Препарат"}</div>
+    <h1 class="product-title">{product.title}</h1>
+    <p class="lead">{product.summary}</p>
+    <div class="product-hero">
+      <span class="pill">{product.status === "review" ? "Сведения проверяются" : "Карточка препарата"}</span>
+      {product.status === "review" && <p class="notice" style="margin-top:20px">Инструкция и нормы применения появятся после сверки с актуальной официальной этикеткой.</p>}
+    </div>
+    <div class="product-sections">
+      {product.sections?.map((section) => (
+        <section>
+          <h2 style="font-size:1.8rem">{section.heading}</h2>
+          {section.text && <p>{section.text}</p>}
+          {section.items?.length > 0 && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+        </section>
+      ))}
+    </div>
+  </article>
+</BaseLayout>
