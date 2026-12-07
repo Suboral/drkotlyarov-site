@@ -41,7 +41,11 @@ jobs:
         if: ${{ env.SSHPASS != '' && env.SFTP_KNOWN_HOSTS != '' }}
         run: |
           mkdir -p "$HOME/.ssh"
-          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" | awk 'NF >= 3 && $1 !~ /^#/ {
+            print "argensa.beget.tech " $2 " " $3
+            print "[argensa.beget.tech]:22 " $2 " " $3
+          }' > "$HOME/.ssh/known_hosts"
+          test -s "$HOME/.ssh/known_hosts" || { echo "BEGET_SFTP_KNOWN_HOSTS must contain a complete ssh-keyscan line"; exit 1; }
           chmod 700 "$HOME/.ssh"
           chmod 600 "$HOME/.ssh/known_hosts"
           printf 'put -r dist/* .\n' | sshpass -e sftp \
