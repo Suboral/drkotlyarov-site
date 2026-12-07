@@ -52,4 +52,4 @@ jobs:
             -oBatchMode=no \
             -oStrictHostKeyChecking=yes \
             -oUserKnownHostsFile="$HOME/.ssh/known_hosts" \
-            -P 22 argensa_GPT@argensa.beget.tech
+            -P 22 argensa_gpt@argensa.beget.tech
