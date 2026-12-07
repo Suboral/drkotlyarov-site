@@ -1,0 +1,76 @@
+backend:
+  name: github
+  repo: Suboral/drkotlyarov-site
+  branch: main
+  # Авторизацию GitHub нужно подключить отдельно перед открытием редактора.
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: products
+    label: Препараты
+    label_singular: Препарат
+    folder: src/content/products
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    summary: "{{title}} — {{status}}"
+    fields:
+      - { label: Название, name: title, widget: string }
+      - { label: URL, name: slug, widget: string, hint: "Для действующих товаров сохраняем старый адрес /shop/slug/." }
+      - { label: Краткое описание, name: summary, widget: text }
+      - { label: Назначение, name: category, widget: string, required: false }
+      - label: Статус материала
+        name: status
+        widget: select
+        options:
+          - { label: На проверке, value: review }
+          - { label: Готово к публикации, value: published }
+          - { label: Скрыть, value: hidden }
+        default: review
+      - label: Старые адреса
+        name: legacy_urls
+        widget: list
+        required: false
+        field: { label: URL, name: url, widget: string }
+      - label: Индивидуальные разделы карточки
+        name: sections
+        widget: list
+        required: false
+        label_singular: Раздел
+        summary: "{{heading}}"
+        types:
+          - label: Текстовый раздел
+            name: text
+            widget: object
+            fields:
+              - { label: Заголовок, name: heading, widget: string }
+              - { label: Текст, name: text, widget: text }
+          - label: Список особенностей
+            name: facts
+            widget: object
+            fields:
+              - { label: Заголовок, name: heading, widget: string }
+              - label: Пункты
+                name: items
+                widget: list
+                field: { label: Пункт, name: item, widget: string }
+          - label: Таблица
+            name: table
+            widget: object
+            fields:
+              - { label: Заголовок, name: heading, widget: string }
+              - label: Строки
+                name: items
+                widget: list
+                fields:
+                  - { label: Параметр, name: parameter, widget: string }
+                  - { label: Значение, name: value, widget: text }
+          - label: Документ
+            name: document
+            widget: object
+            fields:
+              - { label: Заголовок, name: heading, widget: string }
+              - { label: Файл, name: file, widget: file, required: false }
+              - { label: Пояснение, name: text, widget: text, required: false }
