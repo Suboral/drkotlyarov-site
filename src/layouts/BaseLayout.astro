@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const { title = "Агробиовит — решения для растений", description = "Каталог препаратов и проверенные рекомендации для сада и огорода." } = Astro.props;
+const { title = "Аптека доктора Котлярова", description = "Средства для защиты, питания и роста растений." } = Astro.props;
 ---
 <!doctype html>
 <html lang="ru">
@@ -9,24 +9,42 @@ const { title = "Агробиовит — решения для растений
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f7f7f1" />
+    <meta name="theme-color" content="#f1f5ee" />
     <title>{title}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href="/">АГРО<span>БИОВИТ</span></a>
+        <a class="brand" href="/" aria-label="Аптека доктора Котлярова — на главную">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span>Аптека доктора<br />Котлярова</span>
+        </a>
         <nav class="nav" aria-label="Основная навигация">
-          <a href="/shop/">Препараты</a>
-          <a href="/guides/">Схемы ухода</a>
-          <a href="/about/">О бренде</a>
-          <a href="/where-buy/">Где купить</a>
+          <a href="#catalog">Препараты</a>
+          <a href="#care">Схемы ухода</a>
+          <a href="#about">О бренде</a>
+          <a href="#buy">Где купить</a>
         </nav>
       </div>
     </header>
     <main><slot /></main>
     <footer class="footer">
-      <div class="wrap">Материалы сайта проходят редакционную проверку. Всегда сверяйтесь с действующей этикеткой препарата.</div>
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="footer-brand" href="#top">Аптека доктора Котлярова</a>
+          <nav class="footer-nav" aria-label="Навигация внизу страницы">
+            <a href="#catalog">Препараты</a>
+            <a href="#care">Схемы ухода</a>
+            <a href="#buy">Где купить</a>
+            <a href="#about">О бренде</a>
+          </nav>
+          <a href="mailto:info@argensa.ru">info@argensa.ru</a>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 «Аптека доктора Котлярова»</span>
+          <span>Информация о применении — в действующей инструкции к препарату.</span>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
