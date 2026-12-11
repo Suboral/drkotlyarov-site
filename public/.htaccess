@@ -1,0 +1,51 @@
+# ============================================================
+# Аптека доктора Котлярова — перенаправления
+# 301 со старых адресов (/shop/<slug>/) на новые (/<slug>/)
+# Файл перезаписывается автоматически при сборке.
+# ============================================================
+
+# Каталог
+Redirect 301 /shop/ /preparaty/
+
+# Карточки препаратов
+Redirect 301 /shop/agrobiovit-ovoschnoy/ /agrobiovit-ovoschnoy/
+Redirect 301 /shop/antizhorka/ /antizhorka/
+Redirect 301 /shop/bioinsekticid/ /bioinsekticid/
+Redirect 301 /shop/bioinsekticid-cvetochny/ /bioinsekticid-cvetochny/
+Redirect 301 /shop/bioseptik/ /bioseptik/
+Redirect 301 /shop/blohaut/ /blohaut/
+Redirect 301 /shop/chistofrukt/ /chistofrukt/
+Redirect 301 /shop/cvetochny-doktor/ /cvetochny-doktor/
+Redirect 301 /shop/fungobakt/ /fungobakt/
+Redirect 301 /shop/fungobakt-cvetochny/ /fungobakt-cvetochny/
+Redirect 301 /shop/fungobakt-hvoerin/ /fungobakt-hvoerin/
+Redirect 301 /shop/hvoinsect/ /hvoinsect/
+Redirect 301 /shop/hvoiny-doktor/ /hvoiny-doktor/
+Redirect 301 /shop/kompost/ /kompost/
+Redirect 301 /shop/kroket-conifers/ /kroket-conifers/
+Redirect 301 /shop/kroket-evolut/ /kroket-evolut/
+Redirect 301 /shop/kroket-ficus/ /kroket-ficus/
+Redirect 301 /shop/kroket-hydrangea/ /kroket-hydrangea/
+Redirect 301 /shop/kroket-kalibor/ /kroket-kalibor/
+Redirect 301 /shop/kroket-orchid/ /kroket-orchid/
+Redirect 301 /shop/kroket-progress/ /kroket-progress/
+Redirect 301 /shop/kroket-rozmaster/ /kroket-rozmaster/
+Redirect 301 /shop/krokus-gazon/ /krokus-gazon/
+Redirect 301 /shop/krokus-ovoschnoy/ /krokus-ovoschnoy/
+Redirect 301 /shop/krokus-plodovo-yagodny/ /krokus-plodovo-yagodny/
+Redirect 301 /shop/maiskontrol/ /maiskontrol/
+Redirect 301 /shop/ogurchist/ /ogurchist/
+Redirect 301 /shop/plodovyaz/ /plodovyaz/
+Redirect 301 /shop/pochvaktiv/ /pochvaktiv/
+Redirect 301 /shop/promidor/ /promidor/
+Redirect 301 /shop/smerzhuk/ /smerzhuk/
+Redirect 301 /shop/tleynet/ /tleynet/
+Redirect 301 /shop/trihoderma/ /trihoderma/
+Redirect 301 /shop/zdorovaya-yagoda/ /zdorovaya-yagoda/
+# Страницы прототипа
+Redirect 301 /guides/ /#care
+Redirect 301 /where-buy/ /#buy
+Redirect 301 /about/ /#about
+
+# 404
+ErrorDocument 404 /404.html
