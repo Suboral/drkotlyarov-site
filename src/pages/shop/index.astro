@@ -1,25 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const entries = Object.values(import.meta.glob("../../content/products/*.json", { eager: true, import: "default" }))
-  .filter((entry) => entry.status !== "hidden");
+
+const products = Object.values(import.meta.glob("../../content/products/*.json", { eager: true, import: "default" })) as any[];
 ---
-<BaseLayout title="Каталог препаратов — Агробиовит" description="Каталог препаратов для сада, огорода и хозяйства.">
-  <section class="catalog-intro">
-    <div class="wrap">
-      <div class="eyebrow">Каталог препаратов</div>
-      <h1>Подберите решение для своих растений</h1>
-      <p class="lead">Единые понятные карточки с составом, назначением и особенностями каждого продукта.</p>
-      <p class="notice">Каталог переносится и проверяется. В этой версии показаны только материалы, подготовленные для сверки; дозировки и другие нормы появятся после проверки по актуальным этикеткам.</p>
-    </div>
-  </section>
-  <section class="wrap product-grid">
-    {entries.map((product) => (
-      <article class="card product-card">
-        <span class="pill">{product.status === "review" ? "Сведения проверяются" : product.category || "Препарат"}</span>
-        <h2 style="font-size:1.7rem;margin:18px 0 10px">{product.title}</h2>
-        <p>{product.summary}</p>
-        <a class="card-link" href={`/shop/${product.slug}/`}>Открыть карточку →</a>
-      </article>
-    ))}
+
+<BaseLayout title="Каталог препаратов — Аптека доктора Котлярова" description="Переход в каталог препаратов.">
+  <section class="wrap" style="padding:80px 0 120px">
+    <h1 style="font-size:clamp(30px,4vw,48px);margin-bottom:20px">Каталог препаратов</h1>
+    <p style="font-size:18px;color:#506253;margin-bottom:24px">
+      Каталог переехал на новый адрес —
+      <a href="/preparaty/" style="text-decoration:underline;text-underline-offset:4px">открыть каталог</a>.
+    </p>
+    <p style="font-size:15px;color:#506253">В каталоге {products.filter((p) => p.status !== "hidden").length} препаратов.</p>
   </section>
 </BaseLayout>
