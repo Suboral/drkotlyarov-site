@@ -1,0 +1,15 @@
+{
+    "title":  "Агробиовит Тлейнет",
+    "slug":  "tleynet",
+    "summary":  "Биозащита растений от тли, трипсов и паутинного клеща.",
+    "category":  "От вредителей",
+    "categoryKey":  "pests",
+    "image":  "https://static.tildacdn.com/tila3531-3737-4362-b534-336139353866/tleynet-front.webp",
+    "status":  "review",
+    "legacy_urls":  [
+                        "/shop/tleynet/"
+                    ],
+    "sections":  [
+
+                 ]
+}
