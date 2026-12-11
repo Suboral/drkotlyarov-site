@@ -1,7 +1,19 @@
 ---
 import "../styles/global.css";
-const { title = "Аптека доктора Котлярова", description = "Средства для защиты, питания и роста растений." } = Astro.props;
+
+const {
+  title = "Аптека доктора Котлярова — забота о растениях",
+  description = "Средства для защиты, питания и роста растений. Каталог препаратов и схемы ухода.",
+} = Astro.props;
+
+const logo = "https://static.tildacdn.com/tila3362-3662-4665-a239-353235393862/adk-horizontal.svg";
+const navLinks = [
+  { href: "/#catalog", label: "Препараты" },
+  { href: "/#care", label: "Схемы ухода" },
+  { href: "/#about", label: "О бренде" },
+];
 ---
+
 <!doctype html>
 <html lang="ru">
   <head>
@@ -9,42 +21,76 @@ const { title = "Аптека доктора Котлярова", description = 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f1f5ee" />
+    <meta name="theme-color" content="#183d2a" />
     <title>{title}</title>
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-row">
-        <a class="brand" href="/" aria-label="Аптека доктора Котлярова — на главную">
-          <span class="brand-mark" aria-hidden="true">✿</span>
-          <span>Аптека доктора<br />Котлярова</span>
+    <header class="vb-n4k" aria-label="Навигация">
+      <div class="vb-n4k__wrap vb-n4k__row">
+        <a class="vb-n4k__brand" href="/" aria-label="Аптека доктора Котлярова — в начало">
+          <img src={logo} alt="Аптека доктора Котлярова" width="350" height="100" />
         </a>
-        <nav class="nav" aria-label="Основная навигация">
-          <a href="#catalog">Препараты</a>
-          <a href="#care">Схемы ухода</a>
-          <a href="#about">О бренде</a>
-          <a href="#buy">Где купить</a>
+        <nav class="vb-n4k__nav" aria-label="Основная навигация">
+          {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
         </nav>
+        <a class="btn vb-n4k__buy" href="/#buy"><span>Где купить</span></a>
+        <button
+          type="button"
+          class="btn vb-n4k__toggle"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="vb-n4k-mobile"
+          data-nav-toggle
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
       </div>
+      <nav id="vb-n4k-mobile" class="vb-n4k__mobile" aria-label="Мобильная навигация" hidden>
+        <a href="/preparaty">Подобрать средство</a>
+        {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="/#buy">Где купить</a>
+      </nav>
     </header>
+
     <main><slot /></main>
-    <footer class="footer">
-      <div class="wrap">
-        <div class="footer-top">
-          <a class="footer-brand" href="#top">Аптека доктора Котлярова</a>
-          <nav class="footer-nav" aria-label="Навигация внизу страницы">
-            <a href="#catalog">Препараты</a>
-            <a href="#care">Схемы ухода</a>
-            <a href="#buy">Где купить</a>
-            <a href="#about">О бренде</a>
+
+    <footer class="vb-f2t" aria-label="Контакты и навигация">
+      <div class="vb-f2t__wrap">
+        <div class="vb-f2t__top">
+          <a class="vb-f2t__brand" href="/">
+            <img src={logo} alt="Аптека доктора Котлярова" width="350" height="100" />
+          </a>
+          <nav aria-label="Навигация внизу страницы">
+            <a href="/#catalog">Препараты</a>
+            <a href="/#care">Схемы ухода</a>
+            <a href="/#buy">Где купить</a>
+            <a href="/#about">О бренде</a>
           </nav>
-          <a href="mailto:info@argensa.ru">info@argensa.ru</a>
+          <a class="vb-f2t__email" href="mailto:info@argensa.ru">info@argensa.ru</a>
         </div>
-        <div class="footer-bottom">
-          <span>© 2026 «Аптека доктора Котлярова»</span>
-          <span>Информация о применении — в действующей инструкции к препарату.</span>
+        <div class="vb-f2t__bottom">
+          <p>© 2026 «Аптека доктора Котлярова»</p>
+          <div>
+            <a href="https://vk.com/aptdrkotlyarov" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+            <a href="https://www.youtube.com/@argensa_ru" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+          <a href="#top">В начало страницы</a>
         </div>
       </div>
     </footer>
+
+    <script>
+      const toggle = document.querySelector("[data-nav-toggle]");
+      const mobile = document.getElementById("vb-n4k-mobile");
+      if (toggle && mobile) {
+        toggle.addEventListener("click", () => {
+          const open = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!open));
+          mobile.hidden = open;
+        });
+      }
+    </script>
   </body>
 </html>
