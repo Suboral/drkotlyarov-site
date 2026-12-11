@@ -1,0 +1,15 @@
+{
+    "title":  "Агробиовит Огурчист",
+    "slug":  "ogurchist",
+    "summary":  "Биозащита огурцов и других тыквенных культур.",
+    "category":  "От болезней",
+    "categoryKey":  "disease",
+    "image":  "https://static.tildacdn.com/tila6638-3633-4463-b064-303330336466/ogurchist-front.webp",
+    "status":  "review",
+    "legacy_urls":  [
+                        "/shop/ogurchist/"
+                    ],
+    "sections":  [
+
+                 ]
+}
