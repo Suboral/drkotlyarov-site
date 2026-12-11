@@ -1,9 +1,15 @@
 {
-  "title": "Фунгобакт",
-  "slug": "fungobakt",
-  "summary": "Карточка готовится: сведения о назначении, составе и применении сверяются с актуальной официальной этикеткой.",
-  "category": "Биологическая защита растений",
-  "status": "review",
-  "legacy_urls": ["/shop/fungobakt/"],
-  "sections": []
+    "title":  "Фунгобакт",
+    "slug":  "fungobakt",
+    "summary":  "Йодосодержащее средство защиты растений.",
+    "category":  "От болезней",
+    "categoryKey":  "disease",
+    "image":  "https://static.tildacdn.com/tila3966-3761-4630-b264-633433316231/DqaTbFxhJis-4461y7py.png",
+    "status":  "review",
+    "legacy_urls":  [
+                        "/shop/fungobakt/"
+                    ],
+    "sections":  [
+
+                 ]
 }
