@@ -1,9 +1,15 @@
 {
-  "title": "Почвактив",
-  "slug": "agrobiovit_pochvaktiv",
-  "summary": "Карточка готовится: описание и особенности применения сверяются с актуальной официальной этикеткой.",
-  "category": "Почва и растения",
-  "status": "review",
-  "legacy_urls": ["/shop/agrobiovit_pochvaktiv/"],
-  "sections": []
+    "title":  "Агробиовит Почвактив",
+    "slug":  "pochvaktiv",
+    "summary":  "Биопрепарат для обработки почвы.",
+    "category":  "Почва и участок",
+    "categoryKey":  "soil",
+    "image":  "https://static.tildacdn.com/tila6539-3131-4038-a132-336665393963/DqaTbFxhJis-4461y7py.png",
+    "status":  "review",
+    "legacy_urls":  [
+                        "/shop/pochvaktiv/"
+                    ],
+    "sections":  [
+
+                 ]
 }
