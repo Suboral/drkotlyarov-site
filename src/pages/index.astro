@@ -1,155 +1,350 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const CDN = "https://static.tildacdn.com";
+
+// Культуры для блока «Что растёт у вас?»
+const cultures = [
+  { label: "Томат", slug: "tomato" },
+  { label: "Огурец", slug: "cucumber" },
+  { label: "Картофель", slug: "potato" },
+  { label: "Капуста", slug: "cabbage" },
+  { label: "Плодовые деревья", slug: "fruit" },
+  { label: "Яблони и груши", slug: "orchard" },
+  { label: "Ягодные культуры", slug: "berries" },
+  { label: "Клубника", slug: "strawberry" },
+  { label: "Цветы и домашние растения", slug: "flowers" },
+];
+
+// Плитки культур (фон-коллаж). Кроп задаётся через background-position.
+const cultureTiles = [
+  { label: "Томаты", pos: "0% 0%" },
+  { label: "Огурцы", pos: "50% 0%" },
+  { label: "Картофель", pos: "100% 0%" },
+  { label: "Капуста", pos: "0% 50%" },
+  { label: "Плодовые", pos: "50% 50%" },
+  { label: "Ягоды", pos: "100% 50%" },
+  { label: "Клубника", pos: "0% 100%" },
+  { label: "Цветы", pos: "50% 100%" },
+  { label: "Хвойные", pos: "100% 100%" },
+];
+const culturePhoto = `${CDN}/tila3362-3132-4131-a266-346561333039/care-culture-grid.jpg`;
+
+// Этапы ухода за томатами
+const stages = [
+  {
+    tab: "Подготовка",
+    phase: "До посева и высадки",
+    title: "Подготовьте почву",
+    text: "Начните с грядки или грунта для рассады. В схеме для подготовки почвы предусмотрен «Почвактив».",
+    product: { label: "Почвактив", href: "/pochvaktiv" },
+  },
+  {
+    tab: "Рассада",
+    phase: "От всходов до высадки",
+    title: "Укрепите рассаду",
+    text: "Следите за влажностью и освещением, проветривайте всходы перед высадкой в грунт.",
+    product: { label: "Крокет Прогресс", href: "/kroket-progress" },
+  },
+  {
+    tab: "Цветение и завязь",
+    phase: "Цветение и формирование завязи",
+    title: "Поддержите завязь",
+    text: "На этом этапе важно не допускать пересыхания почвы и поддерживать питание растений.",
+    product: { label: "Плодовяз", href: "/plodovyaz" },
+  },
+  {
+    tab: "Плодоношение",
+    phase: "Созревание плодов",
+    title: "Сохраните урожай",
+    text: "Поддержите растения в период созревания, чтобы плоды набирали вкус и размер.",
+    product: { label: "Крокет Эволют", href: "/kroket-evolut" },
+  },
+];
+
+const tasks = [
+  { title: "Защитить от болезней", text: "Средства для профилактики и защиты растений.", href: "/preparaty?category=disease", img: "tila6438-3766-4030-a333-336137353032/task-disease.webp" },
+  { title: "Справиться с вредителями", text: "Решения против насекомых-вредителей.", href: "/preparaty?category=pests", img: "tila6165-6539-4566-b762-326362346561/task-pests.webp" },
+  { title: "Поддержать рост и урожай", text: "Питание растений на разных этапах развития.", href: "/preparaty?category=nutrition", img: "tila3735-3332-4364-a161-663062306239/task-nutrition.webp" },
+  { title: "Наладить уход", text: "Начните с выбора культуры и препарата.", href: "/preparaty", img: "tila6332-3432-4834-a534-363830343739/task-care.webp" },
+];
+
+const featured = [
+  { title: "Агробиовит PROмидор", category: "От болезней", text: "Защита томатов и других паслёновых от болезней.", href: "/promidor", img: "tila6538-6366-4337-b736-376564343361/-20----1.png" },
+  { title: "Агробиовит Тлейнет", category: "От вредителей", text: "Против тлей, трипсов и паутинного клеща.", href: "/tleynet", img: "tila3531-3737-4362-b534-336139353866/tleynet-front.webp" },
+  { title: "Крокет Эволют", category: "Питание и рост", text: "Листовая подкормка в период плодоношения.", href: "/kroket-evolut", img: "tila3535-6330-4532-a231-356237353666/evolut-front.webp" },
+];
+
+const buySteps = [
+  { title: "Найдите свой препарат", text: "Выберите задачу или культуру и прочитайте описание." },
+  { title: "Откройте Wildberries", text: "Перейдите к поиску препарата по названию." },
+  { title: "Проверьте и оформите заказ", text: "Сверьте название, упаковку и фасовку перед покупкой." },
+];
 ---
-<BaseLayout
-  title="Аптека доктора Котлярова — защита растений и забота об урожае"
-  description="Средства для защиты, питания и роста растений. Подберите решение для сада, огорода и домашних растений."
->
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Сад. Огород. Домашние растения.</p>
-        <h1>Защита растений.<br /><span>Забота об урожае.</span></h1>
-        <p class="hero-lead">Средства для защиты, питания и роста. Найдите решение для своих растений — от первых всходов до сбора урожая.</p>
-        <div class="actions">
-          <a class="button" href="/shop/">Подобрать средство <span aria-hidden="true">→</span></a>
-          <a class="button button-light" href="#catalog">Смотреть препараты</a>
+
+<BaseLayout>
+  <div id="top"></div>
+
+  <!-- ============ Первый экран ============ -->
+  <section class="vb-h8v" aria-labelledby="vb-h8v-title">
+    <div class="vb-h8v__wrap wrap">
+      <div class="vb-h8v__grid">
+        <div class="vb-h8v__copy">
+          <p class="vb-h8v__kicker">Сад. Огород. Домашние растения.</p>
+          <h1 id="vb-h8v-title" class="vb-h8v__title">
+            <span class="vb-h8v__title-lead">Защита растений.</span><br />
+            <span>Забота об урожае.</span>
+          </h1>
+          <p class="vb-h8v__body">
+            Средства для защиты, питания и роста.<br />
+            Найдите решение для своих растений —<br class="vb-h8v__break" /> от первых всходов до сбора урожая.
+          </p>
+          <div class="vb-h8v__actions">
+            <a class="btn" href="/preparaty"><span>Подобрать средство</span></a>
+            <a class="btn btn--outline" href="#catalog"><span>Смотреть препараты</span></a>
+          </div>
+          <div class="vb-h8v__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7h14l2 14H3L5 7Z"></path><path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
+            </svg>
+            <span>Выбирайте на сайте.<br />Покупайте на Wildberries.</span>
+          </div>
         </div>
-        <p class="hero-note">Выбирайте на сайте. Покупайте на Wildberries.</p>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-photo">
-          <img src="https://static.tildacdn.com/tila3566-3432-4030-b732-333731323236/DqaTbFxhJis-4461y7py.png" alt="Упаковка биопрепарата Агробиовит Чистофрукт" fetchpriority="high" />
+        <div class="vb-h8v__visual">
+          <img
+            class="vb-h8v__photo"
+            src={`${CDN}/tila6266-3639-4238-b037-633161313534/garden-assortment-co.png`}
+            alt="Ассортимент Аптеки доктора Котлярова среди грядок огурцов и томатов"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+          />
         </div>
-        <div class="hero-sticker"><span>Забота</span><strong>о растениях</strong></div>
-        <div class="hero-caption">Для сада, огорода<br />и домашней зелени</div>
       </div>
-    </div>
-    <div class="wrap hero-benefits">
-      <span><i aria-hidden="true">✳</i> Защита от болезней и вредителей</span>
-      <span><i aria-hidden="true">✳</i> Питание и поддержка роста</span>
-      <span><i aria-hidden="true">✳</i> Для сада, огорода и дома</span>
+      <div class="vb-h8v__strip">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"></path><path d="m8 12 3 3 5-6"></path>
+          </svg>
+          Защита от болезней и вредителей
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21V10"></path><path d="M12 14c-4 0-7-2-7-6 4 0 7 2 7 6Z"></path><path d="M12 14c4 0 7-2 7-6-4 0-7 2-7 6Z"></path>
+          </svg>
+          Питание и поддержка роста
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path>
+          </svg>
+          Для сада, огорода и дома
+        </span>
+      </div>
     </div>
   </section>
 
-  <section class="culture-section" id="cultures">
-    <div class="wrap">
-      <div class="section-heading section-heading-inverse">
-        <div><p class="eyebrow">Подбор по культуре</p><h2>Что растёт у вас?</h2></div>
-        <p>Выберите культуру, чтобы посмотреть подходящие препараты.</p>
+  <!-- ============ Что растёт у вас? ============ -->
+  <section id="plants" class="vb-c3s" aria-labelledby="vb-c3s-title">
+    <header class="vb-c3s__wrap vb-c3s__header">
+      <div>
+        <h2 id="vb-c3s-title" class="vb-c3s__heading">Что растёт у вас?</h2>
+        <p class="vb-c3s__intro">Выберите культуру, чтобы посмотреть подходящие препараты.</p>
       </div>
-      <div class="culture-list" aria-label="Популярные культуры">
-        {["Томаты","Огурцы","Картофель","Капуста","Плодовые деревья","Яблони и груши","Ягодные культуры","Клубника","Цветы и домашние растения"].map((item) => (
-          <a href="/guides/" class="culture-chip">{item}<span aria-hidden="true">↗</span></a>
+      <div class="vb-c3s__controls">
+        <a class="vb-c3s__control" href="/preparaty"><span>Все культуры</span></a>
+      </div>
+    </header>
+    <div class="vb-c3s__lanes" role="group" aria-label="Фотографии культур">
+      <div class="vb-c3s__lane">
+        <div class="vb-c3s__track">
+          {cultureTiles.map((t) => (
+            <a
+              class="vb-c3s__tile"
+              href="/preparaty"
+              style={`background-image:url("${culturePhoto}");background-position:${t.pos};`}
+            >
+              <span class="vb-c3s__caption">{t.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="vb-c3s__wrap vb-c3s__footer">
+      <details class="vb-c3s__guides">
+        <summary>Схемы ухода по культурам</summary>
+        <div class="vb-c3s__choices">
+          {cultures.map((c, i) => (
+            <a href={`/?culture=${c.slug}#care`} aria-current={i === 0 ? "true" : undefined}>{c.label}</a>
+          ))}
+          <a href="/preparaty">Вся подборка</a>
+        </div>
+      </details>
+      <a href="/preparaty">Весь каталог <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <!-- ============ Схемы ухода ============ -->
+  <section id="care" class="vb-s6b" aria-labelledby="vb-s6b-title">
+    <div class="vb-s6b__wrap">
+      <nav class="vb-s6b__picker" aria-labelledby="vb-s6b-picker-label">
+        <p class="vb-s6b__picker-label" id="vb-s6b-picker-label">Выберите культуру</p>
+        <div class="vb-s6b__cultures">
+          {cultures.map((c, i) => (
+            <a href={`/?culture=${c.slug}#care`} aria-current={i === 0 ? "true" : undefined}>{c.label}</a>
+          ))}
+        </div>
+      </nav>
+
+      <header class="vb-s6b__header">
+        <div>
+          <h2 id="vb-s6b-title" tabindex="-1">Уход за томатами по этапам</h2>
+          <p class="vb-s6b__intro">От подготовки почвы до созревания плодов.</p>
+        </div>
+        <a class="vb-s6b__guide-link" href="/guides/">Общая схема ухода <span aria-hidden="true">→</span></a>
+      </header>
+
+      <div class="vb-s6b__tabs" role="tablist" aria-label="Этапы ухода за томатами" data-stages>
+        {stages.map((s, i) => (
+          <button
+            type="button"
+            class="vb-s6b__tab"
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            data-stage-tab={i}
+          >{s.tab}</button>
         ))}
       </div>
-      <a class="text-link text-link-lime" href="/shop/">Все культуры и препараты <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
 
-  <section class="care-section section" id="care">
-    <div class="wrap">
-      <div class="section-heading">
-        <div><p class="eyebrow">Схемы ухода</p><h2>Уход за томатами по этапам</h2></div>
-        <p>От подготовки почвы до созревания плодов.</p>
-      </div>
-      <div class="care-card">
-        <div class="care-intro">
-          <div class="care-mark">01 <span> / 04</span></div>
-          <p class="care-kicker">До посева и высадки</p>
-          <h3>Подготовьте почву</h3>
-          <p>Начните с грядки или грунта для рассады. В схеме для подготовки почвы предусмотрен «Почвактив».</p>
-          <a class="text-link" href="/shop/">Почвактив <span aria-hidden="true">↗</span></a>
-          <p class="small-note">Дозировку, сроки и ограничения смотрите в инструкции к препарату. Совместимость средств проверяйте перед смешиванием.</p>
+      <div class="vb-s6b__panel" role="tabpanel" data-stage-panel data-stage="0">
+        <div class="vb-s6b__visual">
+          <div class="vb-s6b__photo"></div>
         </div>
-        <div class="care-side">
-          <div class="stage-track" aria-label="Этапы ухода за томатами">
-            <span class="stage active"><b>01</b> Подготовка</span>
-            <span class="stage"><b>02</b> Рассада</span>
-            <span class="stage"><b>03</b> Цветение и завязь</span>
-            <span class="stage"><b>04</b> Плодоношение</span>
-          </div>
-          <img src="https://static.tildacdn.com/tila3734-6139-4335-b237-633430346334/tomato-care-stages.jpg" alt="Этапы ухода за томатами" loading="lazy" />
-          <a class="text-link" href="/guides/">Общая схема ухода <span aria-hidden="true">→</span></a>
+        <div class="vb-s6b__content">
+          {stages.map((s, i) => (
+            <div data-stage-content={i} hidden={i !== 0}>
+              <p class="vb-s6b__phase">{s.phase}</p>
+              <h3>{s.title}</h3>
+              <p class="vb-s6b__text">{s.text}</p>
+              <div class="vb-s6b__products" aria-label="Препараты для этапа">
+                <a href={s.product.href}>{s.product.label} <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          ))}
+          <p class="vb-s6b__small">
+            Дозировку, сроки и ограничения смотрите в инструкции к препарату. Совместимость средств проверяйте перед смешиванием.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="tasks-section section" id="tasks">
-    <div class="wrap">
-      <div class="section-heading section-heading-inverse">
-        <div><p class="eyebrow">Подбор по задаче</p><h2>Что нужно вашим растениям?</h2></div>
-        <p>Выберите задачу, чтобы посмотреть подходящие препараты.</p>
+  <!-- ============ Что нужно вашим растениям? ============ -->
+  <section id="tasks" class="vb-q2m" aria-labelledby="vb-q2m-title">
+    <div class="vb-q2m__wrap">
+      <div class="vb-q2m__intro">
+        <h2 id="vb-q2m-title" class="vb-q2m__heading">Что нужно вашим растениям?</h2>
+        <p class="vb-q2m__body">Выберите задачу, чтобы посмотреть подходящие препараты.</p>
       </div>
-      <div class="task-grid">
-        <a class="task-card" href="/shop/">
-          <img src="https://static.tildacdn.com/tila3232-3765-4734-b436-336664383737/care-orchard-3.webp" alt="" loading="lazy" />
-          <div><h3>Защитить от болезней</h3><p>Средства для профилактики и защиты растений.</p><span>Выбрать средство <b>→</b></span></div>
-        </a>
-        <a class="task-card" href="/shop/">
-          <img src="https://static.tildacdn.com/tila3564-6132-4562-b730-333839306237/care-flowers-3.webp" alt="" loading="lazy" />
-          <div><h3>Справиться с вредителями</h3><p>Решения против насекомых-вредителей.</p><span>Выбрать средство <b>→</b></span></div>
-        </a>
-        <a class="task-card" href="/shop/">
-          <img src="https://static.tildacdn.com/tila3364-3063-4437-b833-353635316562/care-berries-2.webp" alt="" loading="lazy" />
-          <div><h3>Поддержать рост и урожай</h3><p>Питание растений на разных этапах развития.</p><span>Выбрать средство <b>→</b></span></div>
-        </a>
-        <a class="task-card" href="/guides/">
-          <img src="https://static.tildacdn.com/tila3262-3939-4235-b039-306538643861/care-cucumber-4.webp" alt="" loading="lazy" />
-          <div><h3>Наладить уход</h3><p>Начните с выбора культуры и препарата.</p><span>Выбрать средство <b>→</b></span></div>
-        </a>
+      <div class="vb-q2m__tasks">
+        {tasks.map((t) => (
+          <a class="vb-q2m__task" href={t.href}>
+            <div class="vb-q2m__media">
+              <img src={`${CDN}/${t.img}`} alt="" width="760" height="510" loading="lazy" decoding="async" />
+            </div>
+            <div class="vb-q2m__copy">
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+              <div class="vb-q2m__link" aria-hidden="true">Выбрать средство <span>→</span></div>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="catalog-section section" id="catalog">
-    <div class="wrap">
-      <div class="section-heading">
-        <div><p class="eyebrow">Подборка препаратов</p><h2>Знакомьтесь с препаратами</h2></div>
-        <div class="catalog-heading-side"><p>Три примера для разных задач — от защиты растений до подкормки.</p><a class="text-link" href="/shop/">Все препараты <span aria-hidden="true">→</span></a></div>
+  <!-- ============ Подборка препаратов ============ -->
+  <section id="catalog" class="vb-p5x" aria-labelledby="vb-p5x-title">
+    <div class="vb-p5x__wrap">
+      <div class="vb-p5x__head">
+        <div>
+          <h2 id="vb-p5x-title">Знакомьтесь с препаратами</h2>
+          <p>Три примера для разных задач — от защиты растений до подкормки.</p>
+        </div>
+        <a class="vb-p5x__catalog-link" href="/preparaty">Все препараты <span aria-hidden="true">→</span></a>
       </div>
-      <div class="product-grid">
-        <a class="product-card" href="/shop/">
-          <div class="product-image"><img src="https://static.tildacdn.com/tila3566-3432-4030-b732-333731323236/DqaTbFxhJis-4461y7py.png" alt="Упаковка Агробиовит Чистофрукт" loading="lazy" /></div>
-          <div class="product-copy"><p class="product-category">От болезней</p><h3>Агробиовит Чистофрукт</h3><p>Биозащита плодовых культур от болезней.</p><span>О препарате <b>↗</b></span></div>
-        </a>
-        <a class="product-card" href="/shop/">
-          <div class="product-image"><img src="https://static.tildacdn.com/tila3538-3135-4863-b131-373464346130/DqaTbFxhJis-4461y7py.png" alt="Упаковка Агробиовит Биоинсектицид Цветочный" loading="lazy" /></div>
-          <div class="product-copy"><p class="product-category">От вредителей</p><h3>Агробиовит Биоинсектицид Цветочный</h3><p>Биозащита цветочных и декоративных растений от вредителей.</p><span>О препарате <b>↗</b></span></div>
-        </a>
-        <a class="product-card" href="/shop/">
-          <div class="product-image product-image-hydrangea"><img src="https://static.tildacdn.com/tila3133-3034-4235-b532-313032333532/hydrangea-front.webp" alt="Крокет для гортензий" loading="lazy" /></div>
-          <div class="product-copy"><p class="product-category">Питание и рост</p><h3>Крокет для гортензий</h3><p>Микроудобрение для гортензий.</p><span>О препарате <b>↗</b></span></div>
-        </a>
+      <div class="vb-p5x__grid">
+        {featured.map((p) => (
+          <a class="vb-p5x__example" href={p.href}>
+            <div class="vb-p5x__picture">
+              <img src={`${CDN}/${p.img}`} alt="" loading="lazy" />
+            </div>
+            <div class="vb-p5x__copy">
+              <p class="vb-p5x__category">{p.category}</p>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <span class="vb-p5x__more">О препарате <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="buy-section section" id="buy">
-    <div class="wrap buy-grid">
-      <div class="buy-copy">
-        <p class="eyebrow">Wildberries</p>
-        <h2>Выбирайте здесь.<br /><span>Заказывайте привычно.</span></h2>
-        <p>Доставка, оплата и получение заказа — через Wildberries.</p>
-        <a class="button" href="https://www.wildberries.ru/" target="_blank" rel="noopener noreferrer">Выбрать препарат <span aria-hidden="true">↗</span></a>
+  <!-- ============ Где купить ============ -->
+  <section id="buy" class="vb-w9d" aria-labelledby="vb-w9d-title">
+    <div class="vb-w9d__wrap vb-w9d__panel">
+      <div class="vb-w9d__copy">
+        <span class="vb-w9d__badge">Wildberries</span>
+        <h2 id="vb-w9d-title" class="vb-w9d__heading">Выбирайте здесь.<br />Заказывайте привычно.</h2>
+        <p>Доставка, оплата и получение заказа —<br />через Wildberries.</p>
+        <a class="btn vb-w9d__button" href="#catalog"><span>Выбрать препарат</span></a>
       </div>
-      <ol class="buy-steps">
-        <li><span>1</span><div><h3>Найдите свой препарат</h3><p>Выберите задачу или культуру и прочитайте описание.</p></div></li>
-        <li><span>2</span><div><h3>Откройте Wildberries</h3><p>Перейдите к поиску препарата по названию.</p></div></li>
-        <li><span>3</span><div><h3>Проверьте и оформите заказ</h3><p>Сверьте название, упаковку и фасовку перед покупкой.</p></div></li>
+      <ol class="vb-w9d__steps">
+        {buySteps.map((s, i) => (
+          <li>
+            <span>{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
 
-  <section class="about-section section" id="about">
-    <div class="wrap about-grid">
-      <div><p class="eyebrow">Аптека доктора Котлярова</p><h2>Продуманный уход.<br /><span>С понятной целью.</span></h2></div>
-      <div class="about-copy">
+  <!-- ============ О бренде ============ -->
+  <section id="about" class="vb-a7r" aria-labelledby="vb-a7r-title">
+    <div class="vb-a7r__wrap vb-a7r__layout">
+      <div>
+        <p class="vb-a7r__kicker">Аптека доктора Котлярова</p>
+        <h2 id="vb-a7r-title" class="vb-a7r__heading">Продуманный уход.<br />С понятной целью.</h2>
+      </div>
+      <div class="vb-a7r__copy">
         <p>«Аптека доктора Котлярова» — линейка средств компании «Аргенса» для сада, огорода и домашних растений.</p>
         <p>В каталоге собраны препараты для защиты от болезней и вредителей, питания растений и поддержки роста. Мы хотим, чтобы выбрать нужное средство было так же понятно, как заботиться о любимом саде.</p>
-        <a class="text-link" href="mailto:info@argensa.ru">Задать вопрос: info@argensa.ru <span aria-hidden="true">↗</span></a>
+        <a class="vb-a7r__contact" href="mailto:info@argensa.ru">Задать вопрос: info@argensa.ru</a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const stages = document.querySelector("[data-stages]");
+  const panel = document.querySelector("[data-stage-panel]");
+  if (stages && panel) {
+    stages.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest("[data-stage-tab]") as HTMLElement | null;
+      if (!btn) return;
+      const idx = btn.dataset.stageTab;
+      stages.querySelectorAll("[data-stage-tab]").forEach((b) => {
+        b.setAttribute("aria-selected", String((b as HTMLElement).dataset.stageTab === idx));
+      });
+      panel.dataset.stage = idx;
+      panel.querySelectorAll("[data-stage-content]").forEach((el) => {
+        (el as HTMLElement).hidden = (el as HTMLElement).dataset.stageContent !== idx;
+      });
+    });
+  }
+</script>
