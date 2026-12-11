@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Страница не найдена — Аптека доктора Котлярова" description="Такой страницы нет.">
+  <section class="wrap notfound">
+    <p class="notfound__code">404</p>
+    <h1>Такой страницы нет</h1>
+    <p class="notfound__text">
+      Возможно, адрес изменился. Посмотрите каталог препаратов или начните с главной.
+    </p>
+    <div class="notfound__actions">
+      <a class="btn" href="/preparaty/"><span>Открыть каталог</span></a>
+      <a class="btn btn--outline" href="/"><span>На главную</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { padding: clamp(60px, 10vw, 140px) 0; max-width: 720px; }
+  .notfound__code { font-size: clamp(64px, 12vw, 140px); line-height: 1; font-family: var(--headline); color: #cbe65a; font-weight: 700; margin-bottom: 8px; }
+  .notfound h1 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 16px; }
+  .notfound__text { font-size: 18px; line-height: 1.6; color: #506253; margin-bottom: 30px; }
+  .notfound__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>
