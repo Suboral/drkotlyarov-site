@@ -1,0 +1,15 @@
+{
+    "title":  "Агробиовит Компост",
+    "slug":  "kompost",
+    "summary":  "Биопрепарат для компостирования растительных остатков.",
+    "category":  "Почва и участок",
+    "categoryKey":  "soil",
+    "image":  "https://static.tildacdn.com/tila3739-6434-4132-b830-346232366533/DqaTbFxhJis-4461y7py.png",
+    "status":  "review",
+    "legacy_urls":  [
+                        "/shop/kompost/"
+                    ],
+    "sections":  [
+
+                 ]
+}
