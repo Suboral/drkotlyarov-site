@@ -1,0 +1,15 @@
+{
+    "title":  "Агробиовит БлохАут",
+    "slug":  "blohaut",
+    "summary":  "Средство против блох.",
+    "category":  "От вредителей",
+    "categoryKey":  "pests",
+    "image":  "https://static.tildacdn.com/tila3965-3266-4439-b538-353431653262/DqaTbFxhJis-4461y7py.png",
+    "status":  "review",
+    "legacy_urls":  [
+                        "/shop/blohaut/"
+                    ],
+    "sections":  [
+
+                 ]
+}
