@@ -1,0 +1,37 @@
+/* =============================================================
+   Каталог препаратов — стили из эталона Tilda (/preparaty)
+   Блок vb-x8c. Шрифты локальные.
+   ============================================================ */
+
+.vb-x8c,.vb-x8c *{box-sizing:border-box}.vb-x8c input,.vb-x8c button,.vb-x8c select{font:inherit}
+.vb-x8c{font:17px/1.5 "Cera Pro",Arial,sans-serif;color:#203e31;background:#fff}
+.vb-x8c__wrap{width:min(1420px,calc(100% - clamp(32px,6%,96px)));margin-inline:auto;padding-block:25px 52px}.vb-x8c h1,.vb-x8c h2,.vb-x8c p{margin:0}
+.vb-x8c h1{font-size:clamp(40px,5vw,74px);line-height:1.06;letter-spacing:-.035em;margin-top:15px}.vb-x8c a{color:inherit}.vb-x8c__back{text-underline-offset:4px;font-size:15px}
+.vb-x8c__toolbar{margin-top:23px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px}.vb-x8c__filters{display:flex;flex-wrap:wrap;gap:7px}.vb-x8c__filters button{padding:9px 12px;border:1px solid #cddbcf;border-radius:8px;background:#fff;color:inherit;cursor:pointer}.vb-x8c__filters button[aria-pressed=true]{border-color:#527653;background:#edf3e9;font-weight:600}
+.vb-x8c__search{display:grid;gap:4px;color:#426253;font-size:14px;max-width:100%}.vb-x8c__search input,.vb-x8c__search select{font-size:16px;color:#203e31;background:#fff;border:1px solid #cddbcf;border-radius:8px;padding:9px 11px;width:min(290px,100%)}.vb-x8c__search select{width:auto;max-width:100%}
+.vb-x8c .vb-x8c__status{margin:13px 0;color:#426253;font-size:15px}.vb-x8c__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:13px}
+.vb-x8c__product[hidden]{display:none}.vb-x8c .vb-x8c__tile{display:grid;grid-template-rows:190px 1fr;height:100%;text-decoration:none;border:1px solid #dce6d9;border-radius:13px;overflow:hidden}.vb-x8c .vb-x8c__tile:hover{border-color:#729073}.vb-x8c .vb-x8c__tile:focus-visible,.vb-x8c :focus-visible{outline:2px solid #2f6443;outline-offset:3px}
+.vb-x8c__photo{display:grid;place-items:center;background:#fff;border-bottom:1px solid #edf3e9;padding:13px}.vb-x8c__photo img{display:block;width:auto;height:162px;max-width:100%;object-fit:contain}
+.vb-x8c__copy{display:grid;grid-template-rows:auto auto 1fr auto;gap:5px;padding:13px 14px}.vb-x8c__category{font-size:14px;color:#456c4f}.vb-x8c h2{font-size:20px;line-height:1.2}.vb-x8c__copy>p:not(.vb-x8c__category){font-size:15px;color:#3f5849}.vb-x8c__detail{margin-top:6px;font-size:15px;font-weight:600}
+@media(max-width:570px){.vb-x8c__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vb-x8c .vb-x8c__tile{grid-template-rows:145px 1fr}.vb-x8c__photo{padding:8px}.vb-x8c__photo img{height:125px}.vb-x8c__copy{padding:9px}.vb-x8c h2{font-size:17px;overflow-wrap:anywhere}}
+
+.vb-x8c .vb-x8c__copy{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){.vb-x8c .vb-x8c__grid{grid-template-columns:minmax(0,1fr)}.vb-x8c .vb-x8c__tile{grid-template-rows:160px 1fr}.vb-x8c .vb-x8c__photo img{height:140px}}
+
+.vb-x8c .vb-x8c__toolbar { display:grid; grid-template-columns:minmax(0,1fr) clamp(350px,30%,420px); grid-template-areas:"title fields" "filters fields"; grid-template-rows:auto auto; gap:6px clamp(18px,2.4vw,36px); align-items:start; margin-top:23px; padding:clamp(14px,1.35vw,20px); border:1px solid #d5e4d1; border-radius:16px; background:#edf4e9; }
+.vb-x8c .vb-x8c__toolbar-title { position:relative; top:-4px; grid-area:title; align-self:end; margin:0; color:#153e2b; font-size:clamp(18px,2vw,23px); font-weight:700; line-height:1.2; }
+.vb-x8c .vb-x8c__filters { grid-area:filters; display:flex; flex-wrap:nowrap; min-width:0; gap:8px; padding:4px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:#79967a transparent; }
+.vb-x8c .vb-x8c__fields { grid-area:fields; align-self:center; display:grid; min-width:0; gap:8px; }
+.vb-x8c .vb-x8c__filters button { flex:0 0 auto; white-space:nowrap; min-height:44px; padding:8px 14px; border:1px solid #aebfa9; border-radius:999px; background:#fff; color:#153e2b; font-weight:600; }
+.vb-x8c .vb-x8c__filters button:hover { background:#e1efda; border-color:#6e9171; }
+.vb-x8c .vb-x8c__filters button[aria-pressed=true] { border-color:#204e36; background:#204e36; color:#fff; font-weight:700; }
+.vb-x8c .vb-x8c__search { grid-template-columns:132px minmax(0,1fr); align-items:center; gap:10px; min-width:0; font-weight:600; }
+.vb-x8c .vb-x8c__search input,.vb-x8c .vb-x8c__search select { min-width:0; width:100%; min-height:44px; border-color:#aebfa9; border-radius:10px; font-weight:400; }
+@media(max-width:1279px) {
+  .vb-x8c .vb-x8c__toolbar { grid-template-columns:minmax(0,1fr); grid-template-areas:"title" "filters" "fields"; grid-template-rows:auto; gap:8px; }
+  .vb-x8c .vb-x8c__fields { width:min(100%,520px); }
+}
+@media(max-width:540px) {
+  .vb-x8c .vb-x8c__search { grid-template-columns:minmax(0,1fr); gap:4px; }
+  .vb-x8c .vb-x8c__filters button { padding-inline:11px; font-size:14px; }
+}
