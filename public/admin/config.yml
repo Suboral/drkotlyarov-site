@@ -6,7 +6,7 @@
 
 backend:
   name: turbo-github
-  turbo_site_id: ВСТАВИТЬ_SITE_ID
+  turbo_site_id: 54e714b1-9889-4d8d-944f-e238067abfc5
   branch: design/tilda-homepage-replica
 
 # Русские подписи в интерфейсе
