@@ -1,10 +1,24 @@
+# ============================================================
+# Аптека доктора Котлярова — Decap CMS
+# Вход через Decap Turbo (GitHub App).
+# Site ID нужно вставить после создания сайта на turbo.decapcms.org
+# ============================================================
+
 backend:
-  name: github
-  repo: Suboral/drkotlyarov-site
-  branch: main
-  # Авторизацию GitHub нужно подключить отдельно перед открытием редактора.
-media_folder: public/uploads
-public_folder: /uploads
+  name: turbo-github
+  turbo_site_id: ВСТАВИТЬ_SITE_ID
+  branch: design/tilda-homepage-replica
+
+# Русские подписи в интерфейсе
+locale: ru
+
+media_folder: public/img/products
+public_folder: /img/products
+
+# Ссылка на сайт из панели
+site_url: https://test.drkotlyarov.ru/
+display_url: https://test.drkotlyarov.ru/
+logo_url: https://test.drkotlyarov.ru/img/adk-horizontal.svg
 
 collections:
   - name: products
@@ -12,41 +26,191 @@ collections:
     label_singular: Препарат
     folder: src/content/products
     create: true
+    delete: true
     extension: json
     format: json
-    slug: "{{slug}}"
+    slug: "{{fields.slug}}"
+    identifier_field: title
     summary: "{{title}} — {{status}}"
+    sortable_fields: [title, status]
     fields:
-      - { label: Название, name: title, widget: string }
-      - { label: URL, name: slug, widget: string, hint: "Для действующих товаров сохраняем старый адрес /shop/slug/." }
-      - { label: Краткое описание, name: summary, widget: text }
-      - { label: Назначение, name: category, widget: string, required: false }
+      # ---------- Основное ----------
+      - { label: Название, name: title, widget: string, hint: "Как на упаковке, например «Агробиовит PROмидор»" }
+      - label: Адрес страницы
+        name: slug
+        widget: string
+        hint: Латиницей, без пробелов. Страница откроется по адресу /slug/ — например /promidor/
+      - { label: Краткое описание, name: summary, widget: text, hint: "Одна-две строки. Показывается в каталоге и в поиске." }
+      - label: Назначение
+        name: category
+        widget: select
+        options:
+          - От болезней
+          - От вредителей
+          - Питание и рост
+          - Почва и участок
+      - label: Группа для фильтра
+        name: categoryKey
+        widget: select
+        hint: Отвечает за кнопку фильтра в каталоге.
+        options:
+          - { label: От болезней, value: disease }
+          - { label: От вредителей, value: pests }
+          - { label: Питание и рост, value: nutrition }
+          - { label: Почва и участок, value: soil }
       - label: Статус материала
         name: status
         widget: select
+        default: review
+        hint: «На проверке» показывает на карточке предупреждение. «Скрыть» убирает её с сайта.
         options:
           - { label: На проверке, value: review }
           - { label: Готово к публикации, value: published }
           - { label: Скрыть, value: hidden }
-        default: review
-      - label: Старые адреса
-        name: legacy_urls
+
+      # ---------- Фото ----------
+      - { label: Главное фото, name: image, widget: image, hint: "Показывается в каталоге и на карточке." }
+      - label: Галерея упаковки
+        name: gallery
         widget: list
         required: false
-        field: { label: URL, name: url, widget: string }
-      - label: Индивидуальные разделы карточки
+        label_singular: Фото
+        summary: "{{fields.label}}"
+        hint: "Лицевая сторона, оборот. Можно не заполнять."
+        fields:
+          - { label: Фото, name: img, widget: image }
+          - { label: Подпись, name: label, widget: string }
+      - label: Варианты фасовки
+        name: packs
+        widget: list
+        required: false
+        label_singular: Фасовка
+        summary: "{{fields.label}}"
+        hint: "Саше 20 г, дой-пак и т.д."
+        fields:
+          - { label: Фото, name: img, widget: image }
+          - { label: Название, name: label, widget: string }
+
+      # ---------- О препарате ----------
+      - label: Культуры
+        name: crops
+        widget: list
+        required: false
+        label_singular: Культура
+        field: { label: Культура, name: crop, widget: string }
+        hint: "Томаты, Перцы, Картофель…"
+      - { label: Болезни или вредители, name: diseases, widget: text, required: false }
+      - { label: Как действует, name: action, widget: text, required: false }
+      - label: Преимущества
+        name: benefits
+        widget: list
+        required: false
+        label_singular: Преимущество
+        field: { label: Пункт, name: item, widget: string }
+      - label: Фото симптомов
+        name: symptoms
+        widget: object
+        required: false
+        fields:
+          - { label: Заголовок, name: title, widget: string, required: false }
+          - label: Симптомы
+            name: items
+            widget: list
+            label_singular: Симптом
+            fields:
+              - { label: Фото, name: img, widget: image }
+              - { label: Подпись, name: label, widget: string }
+              - { label: Описание для незрячих, name: alt, widget: string, required: false }
+
+      # ---------- Применение ----------
+      - label: Как разводить и применять
+        name: usage
+        widget: list
+        required: false
+        label_singular: Пункт
+        field: { label: Текст, name: text, widget: text }
+      - label: Примечания
+        name: notes
+        widget: list
+        required: false
+        label_singular: Примечание
+        field: { label: Текст, name: text, widget: text }
+      - label: Ссылки на этикетки
+        name: labels
+        widget: list
+        required: false
+        label_singular: Этикетка
+        fields:
+          - { label: Подпись, name: label, widget: string }
+          - { label: Ссылка или файл, name: href, widget: string }
+      - label: Факты о действии
+        name: usageFacts
+        widget: list
+        required: false
+        label_singular: Факт
+        fields:
+          - { label: Заголовок, name: title, widget: string }
+          - { label: Текст, name: text, widget: text }
+      - label: График применения
+        name: scheduleFacts
+        widget: list
+        required: false
+        label_singular: Пункт
+        fields:
+          - { label: Выделение, name: strong, widget: string, required: false }
+          - { label: Текст, name: text, widget: text }
+
+      # ---------- Совместимость и хранение ----------
+      - label: Совместимость
+        name: compatibility
+        widget: list
+        required: false
+        label_singular: Пункт
+        fields:
+          - label: Статус
+            name: status
+            widget: select
+            options:
+              - Совместим
+              - Совместим частично
+              - Несовместим
+          - { label: С чем, name: text, widget: text }
+          - label: Значок
+            name: icon
+            widget: select
+            options:
+              - { label: Совместим, value: /img/compat-compatible.webp }
+              - { label: Частично, value: /img/compat-partial.webp }
+              - { label: Несовместим, value: /img/compat-incompatible.webp }
+      - label: Состав
+        name: composition
+        widget: list
+        required: false
+        label_singular: Абзац
+        field: { label: Текст, name: text, widget: text }
+      - label: Хранение
+        name: storage
+        widget: list
+        required: false
+        label_singular: Абзац
+        field: { label: Текст, name: text, widget: text }
+      - { label: Меры предосторожности, name: safety, widget: text, required: false }
+
+      # ---------- Гибкие секции ----------
+      - label: Дополнительные разделы
         name: sections
         widget: list
         required: false
         label_singular: Раздел
-        summary: "{{heading}}"
+        summary: "{{fields.heading}}"
+        hint: "Для того, что не поместилось в стандартные блоки. Добавляйте, меняйте порядок, удаляйте."
         types:
           - label: Текстовый раздел
             name: text
             widget: object
             fields:
               - { label: Заголовок, name: heading, widget: string }
-              - { label: Текст, name: text, widget: text }
+              - { label: Текст, name: text, widget: markdown }
           - label: Список особенностей
             name: facts
             widget: object
@@ -74,3 +238,12 @@ collections:
               - { label: Заголовок, name: heading, widget: string }
               - { label: Файл, name: file, widget: file, required: false }
               - { label: Пояснение, name: text, widget: text, required: false }
+
+      # ---------- Миграция ----------
+      - label: Старые адреса
+        name: legacy_urls
+        widget: list
+        required: false
+        label_singular: Адрес
+        field: { label: URL, name: url, widget: string }
+        hint: "Адреса, которые перенаправляются на эту карточку."
