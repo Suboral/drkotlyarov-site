@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const CDN = "https://static.tildacdn.com";
+// Разметка секций повторяет эталон drkotlyarov.tilda.ws дословно.
+// Отличия только там, где данные должны приходить из контента.
 
-// Культуры для блока «Что растёт у вас?»
 const cultures = [
   { label: "Томат", slug: "tomato" },
   { label: "Огурец", slug: "cucumber" },
@@ -16,63 +16,101 @@ const cultures = [
   { label: "Цветы и домашние растения", slug: "flowers" },
 ];
 
-// Плитки культур (фон-коллаж). Кроп задаётся через background-position.
+// Плитки культур — кропы из коллажей crops-1..6.webp, как в эталоне.
 const cultureTiles = [
-  { label: "Томаты", pos: "0% 0%" },
-  { label: "Огурцы", pos: "50% 0%" },
-  { label: "Картофель", pos: "100% 0%" },
-  { label: "Капуста", pos: "0% 50%" },
-  { label: "Плодовые", pos: "50% 50%" },
-  { label: "Ягоды", pos: "100% 50%" },
-  { label: "Клубника", pos: "0% 100%" },
-  { label: "Цветы", pos: "50% 100%" },
-  { label: "Хвойные", pos: "100% 100%" },
+  { label: "Яблоко", img: "/img/crops-1.webp", pos: "0% 0%" },
+  { label: "Клубника", img: "/img/crops-1.webp", pos: "100% 100%" },
+  { label: "Вишня", img: "/img/crops-1.webp", pos: "100% 0%" },
+  { label: "Груша", img: "/img/crops-1.webp", pos: "50% 0%" },
+  { label: "Малина", img: "/img/crops-2.webp", pos: "0% 0%" },
+  { label: "Виноград", img: "/img/crops-1.webp", pos: "50% 100%" },
+  { label: "Слива", img: "/img/crops-1.webp", pos: "0% 50%" },
+  { label: "Голубика", img: "/img/crops-2.webp", pos: "100% 0%" },
+  { label: "Персик", img: "/img/crops-1.webp", pos: "100% 50%" },
+  { label: "Ежевика", img: "/img/crops-2.webp", pos: "50% 0%" },
+  { label: "Абрикос", img: "/img/crops-1.webp", pos: "50% 50%" },
+  { label: "Чёрная смородина", img: "/img/crops-2.webp", pos: "0% 50%" },
+  { label: "Айва", img: "/img/crops-1.webp", pos: "0% 100%" },
+  { label: "Красная смородина", img: "/img/crops-2.webp", pos: "50% 50%" },
+  { label: "Облепиха", img: "/img/crops-2.webp", pos: "0% 100%" },
+  { label: "Крыжовник", img: "/img/crops-2.webp", pos: "100% 50%" },
+  { label: "Жимолость", img: "/img/crops-2.webp", pos: "50% 100%" },
+  { label: "Черешня", img: "/img/crops-5.webp", pos: "50% 100%" },
+  { label: "Грецкий орех", img: "/img/crops-2.webp", pos: "100% 100%" },
+  { label: "Ирга", img: "/img/crops-6.webp", pos: "0% 0%" },
+  { label: "Черника", img: "/img/crops-6.webp", pos: "50% 0%" },
+  { label: "Арбуз", img: "/img/crops-5.webp", pos: "50% 0%" },
+  { label: "Дыня", img: "/img/crops-5.webp", pos: "100% 0%" },
+  { label: "Томат", img: "/img/crops-3.webp", pos: "0% 0%" },
+  { label: "Огурец", img: "/img/crops-3.webp", pos: "50% 0%" },
+  { label: "Картофель", img: "/img/crops-3.webp", pos: "100% 0%" },
+  { label: "Белокочанная капуста", img: "/img/crops-3.webp", pos: "100% 50%" },
+  { label: "Кабачок", img: "/img/crops-4.webp", pos: "100% 100%" },
+  { label: "Сладкий перец", img: "/img/crops-3.webp", pos: "50% 50%" },
+  { label: "Цветная капуста", img: "/img/crops-3.webp", pos: "50% 100%" },
+  { label: "Баклажан", img: "/img/crops-3.webp", pos: "0% 50%" },
+  { label: "Свёкла", img: "/img/crops-4.webp", pos: "0% 0%" },
+  { label: "Петрушка", img: "/img/crops-4.webp", pos: "0% 100%" },
+  { label: "Морковь", img: "/img/crops-3.webp", pos: "100% 100%" },
+  { label: "Брокколи", img: "/img/crops-3.webp", pos: "0% 100%" },
+  { label: "Репчатый лук", img: "/img/crops-4.webp", pos: "50% 0%" },
+  { label: "Тыква", img: "/img/crops-5.webp", pos: "0% 0%" },
+  { label: "Чеснок", img: "/img/crops-4.webp", pos: "100% 0%" },
+  { label: "Редис", img: "/img/crops-4.webp", pos: "0% 50%" },
+  { label: "Листовой салат", img: "/img/crops-4.webp", pos: "50% 50%" },
+  { label: "Укроп", img: "/img/crops-4.webp", pos: "100% 50%" },
+  { label: "Шпинат", img: "/img/crops-4.webp", pos: "50% 100%" },
+  { label: "Патиссон", img: "/img/crops-5.webp", pos: "0% 50%" },
+  { label: "Горох", img: "/img/crops-5.webp", pos: "50% 50%" },
+  { label: "Стручковая фасоль", img: "/img/crops-5.webp", pos: "100% 50%" },
+  { label: "Кукуруза", img: "/img/crops-5.webp", pos: "0% 100%" },
+  { label: "Кольраби", img: "/img/crops-5.webp", pos: "100% 100%" },
+  { label: "Момордика", img: "/img/crops-6.webp", pos: "100% 0%" },
+  { label: "Чайот", img: "/img/crops-6.webp", pos: "0% 50%" },
 ];
-const culturePhoto = `${CDN}/tila3362-3132-4131-a266-346561333039/care-culture-grid.jpg`;
 
-// Этапы ухода за томатами
 const stages = [
   {
     tab: "Подготовка",
     phase: "До посева и высадки",
     title: "Подготовьте почву",
     text: "Начните с грядки или грунта для рассады. В схеме для подготовки почвы предусмотрен «Почвактив».",
-    product: { label: "Почвактив", href: "/pochvaktiv" },
+    product: { label: "Почвактив", href: "/pochvaktiv/" },
   },
   {
     tab: "Рассада",
     phase: "От всходов до высадки",
     title: "Укрепите рассаду",
     text: "Следите за влажностью и освещением, проветривайте всходы перед высадкой в грунт.",
-    product: { label: "Крокет Прогресс", href: "/kroket-progress" },
+    product: { label: "Крокет Прогресс", href: "/kroket-progress/" },
   },
   {
     tab: "Цветение и завязь",
     phase: "Цветение и формирование завязи",
     title: "Поддержите завязь",
     text: "На этом этапе важно не допускать пересыхания почвы и поддерживать питание растений.",
-    product: { label: "Плодовяз", href: "/plodovyaz" },
+    product: { label: "Плодовяз", href: "/plodovyaz/" },
   },
   {
     tab: "Плодоношение",
     phase: "Созревание плодов",
     title: "Сохраните урожай",
     text: "Поддержите растения в период созревания, чтобы плоды набирали вкус и размер.",
-    product: { label: "Крокет Эволют", href: "/kroket-evolut" },
+    product: { label: "Крокет Эволют", href: "/kroket-evolut/" },
   },
 ];
 
 const tasks = [
-  { title: "Защитить от болезней", text: "Средства для профилактики и защиты растений.", href: "/preparaty?category=disease", img: "tila6438-3766-4030-a333-336137353032/task-disease.webp" },
-  { title: "Справиться с вредителями", text: "Решения против насекомых-вредителей.", href: "/preparaty?category=pests", img: "tila6165-6539-4566-b762-326362346561/task-pests.webp" },
-  { title: "Поддержать рост и урожай", text: "Питание растений на разных этапах развития.", href: "/preparaty?category=nutrition", img: "tila3735-3332-4364-a161-663062306239/task-nutrition.webp" },
-  { title: "Наладить уход", text: "Начните с выбора культуры и препарата.", href: "/preparaty", img: "tila6332-3432-4834-a534-363830343739/task-care.webp" },
+  { title: "Защитить от болезней", text: "Средства для профилактики и защиты растений.", href: "/preparaty/?category=disease", img: "/img/task-disease.webp", n: 1 },
+  { title: "Справиться с вредителями", text: "Решения против насекомых-вредителей.", href: "/preparaty/?category=pests", img: "/img/task-pests.webp", n: 2 },
+  { title: "Поддержать рост и урожай", text: "Питание растений на разных этапах развития.", href: "/preparaty/?category=nutrition", img: "/img/task-nutrition.webp", n: 3 },
+  { title: "Наладить уход", text: "Начните с выбора культуры и препарата.", href: "/preparaty/", img: "/img/task-care.webp", n: 4 },
 ];
 
 const featured = [
-  { title: "Агробиовит PROмидор", category: "От болезней", text: "Защита томатов и других паслёновых от болезней.", href: "/promidor", img: "tila6538-6366-4337-b736-376564343361/-20----1.png" },
-  { title: "Агробиовит Тлейнет", category: "От вредителей", text: "Против тлей, трипсов и паутинного клеща.", href: "/tleynet", img: "tila3531-3737-4362-b534-336139353866/tleynet-front.webp" },
-  { title: "Крокет Эволют", category: "Питание и рост", text: "Листовая подкормка в период плодоношения.", href: "/kroket-evolut", img: "tila3535-6330-4532-a231-356237353666/evolut-front.webp" },
+  { title: "Агробиовит PROмидор", category: "От болезней", text: "Защита томатов и других паслёновых от болезней.", href: "/promidor/", img: "/img/promidor.png" },
+  { title: "Агробиовит Тлейнет", category: "От вредителей", text: "Против тлей, трипсов и паутинного клеща.", href: "/tleynet/", img: "/img/tleynet-front.webp" },
+  { title: "Крокет Эволют", category: "Питание и рост", text: "Листовая подкормка в период плодоношения.", href: "/kroket-evolut/", img: "/img/evolut-front.webp" },
 ];
 
 const buySteps = [
@@ -83,11 +121,9 @@ const buySteps = [
 ---
 
 <BaseLayout>
-  <div id="top"></div>
-
   <!-- ============ Первый экран ============ -->
-  <section class="vb-h8v" aria-labelledby="vb-h8v-title">
-    <div class="vb-h8v__wrap wrap">
+  <section id="vb-h8v-welcome" class="vb-h8v" aria-labelledby="vb-h8v-title">
+    <div class="vb-h8v__wrap">
       <div class="vb-h8v__grid">
         <div class="vb-h8v__copy">
           <p class="vb-h8v__kicker">Сад. Огород. Домашние растения.</p>
@@ -97,15 +133,21 @@ const buySteps = [
           </h1>
           <p class="vb-h8v__body">
             Средства для защиты, питания и роста.<br />
-            Найдите решение для своих растений —<br class="vb-h8v__break" /> от первых всходов до сбора урожая.
+            Найдите решение для своих растений —<br class="vb-h8v__break" />
+            от первых всходов до сбора урожая.
           </p>
           <div class="vb-h8v__actions">
-            <a class="btn" href="/preparaty"><span>Подобрать средство</span></a>
-            <a class="btn btn--outline" href="#catalog"><span>Смотреть препараты</span></a>
+            <a class="vb-h8v__button t-btnflex t-btnflex_md" href="/preparaty/">
+              <span class="t-btnflex__text">Подобрать средство</span>
+            </a>
+            <a class="vb-h8v__button t-btnflex t-btnflex_md vb-h8v__button--outline" href="#catalog">
+              <span class="t-btnflex__text">Смотреть препараты</span>
+            </a>
           </div>
           <div class="vb-h8v__note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 7h14l2 14H3L5 7Z"></path><path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
+              <path d="M5 7h14l2 14H3L5 7Z"></path>
+              <path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
             </svg>
             <span>Выбирайте на сайте.<br />Покупайте на Wildberries.</span>
           </div>
@@ -113,7 +155,7 @@ const buySteps = [
         <div class="vb-h8v__visual">
           <img
             class="vb-h8v__photo"
-            src={`${CDN}/tila6266-3639-4238-b037-633161313534/garden-assortment-co.png`}
+            src="/img/garden-assortment-co.png"
             alt="Ассортимент Аптеки доктора Котлярова среди грядок огурцов и томатов"
             width="1254"
             height="1254"
@@ -124,19 +166,24 @@ const buySteps = [
       <div class="vb-h8v__strip">
         <span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"></path><path d="m8 12 3 3 5-6"></path>
+            <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"></path>
+            <path d="m8 12 3 3 5-6"></path>
           </svg>
           Защита от болезней и вредителей
         </span>
         <span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21V10"></path><path d="M12 14c-4 0-7-2-7-6 4 0 7 2 7 6Z"></path><path d="M12 14c4 0 7-2 7-6-4 0-7 2-7 6Z"></path>
+            <path d="M12 21V10"></path>
+            <path d="M12 14c-4 0-7-2-7-6 4 0 7 2 7 6Z"></path>
+            <path d="M12 14c4 0 7-2 7-6-4 0-7 2-7 6Z"></path>
           </svg>
           Питание и поддержка роста
         </span>
         <span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path>
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 10v10h14V10"></path>
+            <path d="M10 20v-6h4v6"></path>
           </svg>
           Для сада, огорода и дома
         </span>
@@ -145,28 +192,35 @@ const buySteps = [
   </section>
 
   <!-- ============ Что растёт у вас? ============ -->
-  <section id="plants" class="vb-c3s" aria-labelledby="vb-c3s-title">
+  <section id="vb-c3s-plants" class="vb-c3s" aria-labelledby="vb-c3s-title">
     <header class="vb-c3s__wrap vb-c3s__header">
       <div>
         <h2 id="vb-c3s-title" class="vb-c3s__heading">Что растёт у вас?</h2>
         <p class="vb-c3s__intro">Выберите культуру, чтобы посмотреть подходящие препараты.</p>
       </div>
       <div class="vb-c3s__controls">
-        <a class="vb-c3s__control" href="/preparaty"><span>Все культуры</span></a>
+        <button class="vb-c3s__control t-btnflex t-btnflex_sm" type="button" data-culture-list aria-haspopup="dialog">
+          <span class="t-btnflex__text">Все культуры</span>
+        </button>
+        <button class="vb-c3s__control vb-c3s__control--motion t-btnflex t-btnflex_sm" type="button" data-culture-motion>
+          <span class="t-btnflex__text">Пауза</span>
+        </button>
       </div>
     </header>
     <div class="vb-c3s__lanes" role="group" aria-label="Фотографии культур">
       <div class="vb-c3s__lane">
         <div class="vb-c3s__track">
+          <div class="vb-c3s__cycle">
           {cultureTiles.map((t) => (
             <a
               class="vb-c3s__tile"
-              href="/preparaty"
-              style={`background-image:url("${culturePhoto}");background-position:${t.pos};`}
+              href="/preparaty/"
+              style={`--crop-photo:url("${t.img}");--crop-position:${t.pos};`}
             >
               <span class="vb-c3s__caption">{t.label}</span>
             </a>
           ))}
+          </div>
         </div>
       </div>
     </div>
@@ -177,15 +231,36 @@ const buySteps = [
           {cultures.map((c, i) => (
             <a href={`/?culture=${c.slug}#care`} aria-current={i === 0 ? "true" : undefined}>{c.label}</a>
           ))}
-          <a href="/preparaty">Вся подборка</a>
+          <a href="/preparaty/">Вся подборка</a>
         </div>
       </details>
-      <a href="/preparaty">Весь каталог <span aria-hidden="true">↗</span></a>
+      <a href="/preparaty/">Весь каталог <span aria-hidden="true">↗</span></a>
     </div>
+    <dialog class="vb-c3s__dialog" aria-labelledby="vb-c3s-dialog-title">
+      <div class="vb-c3s__panel">
+        <header class="vb-c3s__dialog-head">
+          <div class="vb-c3s__thumb" hidden aria-hidden="true"></div>
+          <div>
+            <p class="vb-c3s__dialog-subtitle" hidden>Подборка препаратов</p>
+            <h3 id="vb-c3s-dialog-title"></h3>
+          </div>
+          <button class="vb-c3s__close t-btnflex t-btnflex_sm" type="button" aria-label="Закрыть" autofocus>
+            <span class="t-btnflex__text" aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="vb-c3s__dialog-body"></div>
+        <footer class="vb-c3s__dialog-foot" hidden>
+          <button class="vb-c3s__back t-btnflex t-btnflex_sm" type="button">
+            <span class="t-btnflex__text">← Все культуры</span>
+          </button>
+          <a class="vb-c3s__care" hidden>Схема ухода ↗</a>
+        </footer>
+      </div>
+    </dialog>
   </section>
 
   <!-- ============ Схемы ухода ============ -->
-  <section id="care" class="vb-s6b" aria-labelledby="vb-s6b-title">
+  <section id="vb-s6b-care" class="vb-s6b" aria-labelledby="vb-s6b-title">
     <div class="vb-s6b__wrap">
       <nav class="vb-s6b__picker" aria-labelledby="vb-s6b-picker-label">
         <p class="vb-s6b__picker-label" id="vb-s6b-picker-label">Выберите культуру</p>
@@ -195,7 +270,6 @@ const buySteps = [
           ))}
         </div>
       </nav>
-
       <header class="vb-s6b__header">
         <div>
           <h2 id="vb-s6b-title" tabindex="-1">Уход за томатами по этапам</h2>
@@ -203,22 +277,17 @@ const buySteps = [
         </div>
         <a class="vb-s6b__guide-link" href="/guides/">Общая схема ухода <span aria-hidden="true">→</span></a>
       </header>
-
       <div class="vb-s6b__tabs" role="tablist" aria-label="Этапы ухода за томатами" data-stages>
         {stages.map((s, i) => (
-          <button
-            type="button"
-            class="vb-s6b__tab"
-            role="tab"
-            aria-selected={i === 0 ? "true" : "false"}
-            data-stage-tab={i}
-          >{s.tab}</button>
+          <button type="button" class="vb-s6b__tab" role="tab" aria-selected={i === 0 ? "true" : "false"} data-stage-tab={i}>
+            {s.tab}
+          </button>
         ))}
       </div>
-
-      <div class="vb-s6b__panel" role="tabpanel" data-stage-panel data-stage="0">
+      <div id="vb-s6b-panel" class="vb-s6b__panel" role="tabpanel" tabindex="0" data-stage-panel data-stage="0">
         <div class="vb-s6b__visual">
           <div class="vb-s6b__photo"></div>
+          <img class="vb-s6b__crop-photo" alt="" decoding="async" />
         </div>
         <div class="vb-s6b__content">
           {stages.map((s, i) => (
@@ -240,21 +309,21 @@ const buySteps = [
   </section>
 
   <!-- ============ Что нужно вашим растениям? ============ -->
-  <section id="tasks" class="vb-q2m" aria-labelledby="vb-q2m-title">
-    <div class="vb-q2m__wrap">
+  <section id="vb-q2m-tasks" class="vb-q2m" aria-labelledby="vb-q2m-title">
+    <div class="vb-q2m__wrap vb-q2m__layout">
       <div class="vb-q2m__intro">
         <h2 id="vb-q2m-title" class="vb-q2m__heading">Что нужно вашим растениям?</h2>
         <p class="vb-q2m__body">Выберите задачу, чтобы посмотреть подходящие препараты.</p>
       </div>
       <div class="vb-q2m__tasks">
         {tasks.map((t) => (
-          <a class="vb-q2m__task" href={t.href}>
+          <a class="vb-q2m__task" href={t.href} aria-labelledby={`vb-q2m-task-${t.n}`} aria-describedby={`vb-q2m-desc-${t.n}`}>
             <div class="vb-q2m__media">
-              <img src={`${CDN}/${t.img}`} alt="" width="760" height="510" loading="lazy" decoding="async" />
+              <img src={t.img} alt="" width="760" height="510" loading="lazy" decoding="async" />
             </div>
             <div class="vb-q2m__copy">
-              <h3>{t.title}</h3>
-              <p>{t.text}</p>
+              <h3 id={`vb-q2m-task-${t.n}`}>{t.title}</h3>
+              <p id={`vb-q2m-desc-${t.n}`}>{t.text}</p>
               <div class="vb-q2m__link" aria-hidden="true">Выбрать средство <span>→</span></div>
             </div>
           </a>
@@ -264,20 +333,20 @@ const buySteps = [
   </section>
 
   <!-- ============ Подборка препаратов ============ -->
-  <section id="catalog" class="vb-p5x" aria-labelledby="vb-p5x-title">
+  <section id="vb-p5x-catalog" class="vb-p5x" aria-labelledby="vb-p5x-title">
     <div class="vb-p5x__wrap">
       <div class="vb-p5x__head">
         <div>
           <h2 id="vb-p5x-title">Знакомьтесь с препаратами</h2>
           <p>Три примера для разных задач — от защиты растений до подкормки.</p>
         </div>
-        <a class="vb-p5x__catalog-link" href="/preparaty">Все препараты <span aria-hidden="true">→</span></a>
+        <a class="vb-p5x__catalog-link" href="/preparaty/">Все 34 препарата <span aria-hidden="true">→</span></a>
       </div>
       <div class="vb-p5x__grid">
         {featured.map((p) => (
           <a class="vb-p5x__example" href={p.href}>
             <div class="vb-p5x__picture">
-              <img src={`${CDN}/${p.img}`} alt="" loading="lazy" />
+              <img src={p.img} alt="" loading="lazy" />
             </div>
             <div class="vb-p5x__copy">
               <p class="vb-p5x__category">{p.category}</p>
@@ -292,13 +361,15 @@ const buySteps = [
   </section>
 
   <!-- ============ Где купить ============ -->
-  <section id="buy" class="vb-w9d" aria-labelledby="vb-w9d-title">
+  <section id="vb-w9d-buy" class="vb-w9d" aria-labelledby="vb-w9d-title">
     <div class="vb-w9d__wrap vb-w9d__panel">
       <div class="vb-w9d__copy">
         <span class="vb-w9d__badge">Wildberries</span>
         <h2 id="vb-w9d-title" class="vb-w9d__heading">Выбирайте здесь.<br />Заказывайте привычно.</h2>
         <p>Доставка, оплата и получение заказа —<br />через Wildberries.</p>
-        <a class="btn vb-w9d__button" href="#catalog"><span>Выбрать препарат</span></a>
+        <a class="vb-w9d__button t-btnflex t-btnflex_md" href="#catalog">
+          <span class="t-btnflex__text">Выбрать препарат</span>
+        </a>
       </div>
       <ol class="vb-w9d__steps">
         {buySteps.map((s, i) => (
@@ -315,7 +386,7 @@ const buySteps = [
   </section>
 
   <!-- ============ О бренде ============ -->
-  <section id="about" class="vb-a7r" aria-labelledby="vb-a7r-title">
+  <section id="vb-a7r-about" class="vb-a7r" aria-labelledby="vb-a7r-title">
     <div class="vb-a7r__wrap vb-a7r__layout">
       <div>
         <p class="vb-a7r__kicker">Аптека доктора Котлярова</p>
@@ -331,19 +402,85 @@ const buySteps = [
 </BaseLayout>
 
 <script>
+  // --- Плитки культур: «Все культуры» открывает модалку со списком ---
+  const cultureDialog = document.querySelector(".vb-c3s__dialog");
+  const cultureList = document.querySelector("[data-culture-list]");
+  const cultureMotion = document.querySelector("[data-culture-motion]");
+  if (cultureDialog && cultureList) {
+    const body = cultureDialog.querySelector(".vb-c3s__dialog-body");
+    const title = cultureDialog.querySelector("#vb-c3s-dialog-title");
+    const tiles = Array.from(document.querySelectorAll(".vb-c3s__tile"));
+    const groups = new Map();
+    tiles.forEach((t) => {
+      const label = t.querySelector(".vb-c3s__caption")?.textContent?.trim() ?? "";
+      if (!label) return;
+      const first = label[0].toUpperCase();
+      if (!groups.has(first)) groups.set(first, []);
+      groups.get(first).push(label);
+    });
+    if (body) {
+      body.innerHTML = "";
+      [...groups.keys()].sort().forEach((letter) => {
+        const group = document.createElement("div");
+        group.className = "vb-c3s__list-group";
+        const h4 = document.createElement("h4");
+        h4.textContent = letter;
+        const grid = document.createElement("div");
+        grid.className = "vb-c3s__list-grid";
+        groups.get(letter).forEach((label) => {
+          const a = document.createElement("a");
+          a.className = "vb-c3s__crop-link";
+          a.href = "/preparaty/";
+          a.textContent = label;
+          grid.appendChild(a);
+        });
+        group.appendChild(h4);
+        group.appendChild(grid);
+        body.appendChild(group);
+      });
+    }
+    if (title) title.textContent = "Все культуры";
+    cultureList.addEventListener("click", () => cultureDialog.showModal());
+    cultureDialog.querySelector(".vb-c3s__close")?.addEventListener("click", () => cultureDialog.close());
+    cultureDialog.addEventListener("click", (e) => {
+      if (e.target === cultureDialog) cultureDialog.close();
+    });
+  }
+
+  // --- Автопрокрутка ленты культур с кнопкой «Пауза» ---
+  const lane = document.querySelector(".vb-c3s__lane");
+  if (lane && cultureMotion) {
+    let paused = false;
+    let raf = 0;
+    const step = () => {
+      if (!paused) {
+        lane.scrollLeft += 0.35;
+        const half = lane.scrollWidth / 2;
+        if (half > 0 && lane.scrollLeft >= half) lane.scrollLeft -= half;
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    cultureMotion.addEventListener("click", () => {
+      paused = !paused;
+      const txt = cultureMotion.querySelector(".t-btnflex__text");
+      if (txt) txt.textContent = paused ? "Продолжить" : "Пауза";
+    });
+  }
+
   const stages = document.querySelector("[data-stages]");
   const panel = document.querySelector("[data-stage-panel]");
   if (stages && panel) {
     stages.addEventListener("click", (e) => {
-      const btn = (e.target as HTMLElement).closest("[data-stage-tab]") as HTMLElement | null;
+      const btn = e.target.closest("[data-stage-tab]");
       if (!btn) return;
       const idx = btn.dataset.stageTab;
       stages.querySelectorAll("[data-stage-tab]").forEach((b) => {
-        b.setAttribute("aria-selected", String((b as HTMLElement).dataset.stageTab === idx));
+        b.setAttribute("aria-selected", String(b.dataset.stageTab === idx));
       });
       panel.dataset.stage = idx;
       panel.querySelectorAll("[data-stage-content]").forEach((el) => {
-        (el as HTMLElement).hidden = (el as HTMLElement).dataset.stageContent !== idx;
+        el.hidden = el.dataset.stageContent !== idx;
       });
     });
   }
