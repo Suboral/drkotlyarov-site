@@ -1,12 +1,11 @@
 ---
-import "../styles/global.css";
+import "../styles/tilda.css";
 
 const {
   title = "Аптека доктора Котлярова — забота о растениях",
   description = "Средства для защиты, питания и роста растений. Каталог препаратов и схемы ухода.",
 } = Astro.props;
 
-const logo = "https://static.tildacdn.com/tila3362-3662-4665-a239-353235393862/adk-horizontal.svg";
 const navLinks = [
   { href: "/#catalog", label: "Препараты" },
   { href: "/#care", label: "Схемы ухода" },
@@ -25,42 +24,48 @@ const navLinks = [
     <title>{title}</title>
   </head>
   <body>
-    <header class="vb-n4k" aria-label="Навигация">
+    <div id="top"></div>
+
+    <section id="vb-n4k-top" class="vb-n4k" aria-label="Навигация">
       <div class="vb-n4k__wrap vb-n4k__row">
         <a class="vb-n4k__brand" href="/" aria-label="Аптека доктора Котлярова — в начало">
-          <img src={logo} alt="Аптека доктора Котлярова" width="350" height="100" />
+          <img src="/img/adk-horizontal.svg" alt="Аптека доктора Котлярова" width="350" height="100" />
         </a>
         <nav class="vb-n4k__nav" aria-label="Основная навигация">
           {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
         </nav>
-        <a class="btn vb-n4k__buy" href="/#buy"><span>Где купить</span></a>
+        <a class="vb-n4k__button t-btnflex t-btnflex_md vb-n4k__buy" href="/#buy">
+          <span class="t-btnflex__text">Где купить</span>
+        </a>
         <button
           type="button"
-          class="btn vb-n4k__toggle"
+          class="vb-n4k__button t-btnflex t-btnflex_md vb-n4k__toggle"
           aria-label="Открыть меню"
           aria-expanded="false"
           aria-controls="vb-n4k-mobile"
           data-nav-toggle
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
+          <span class="t-btnflex__text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </span>
         </button>
       </div>
       <nav id="vb-n4k-mobile" class="vb-n4k__mobile" aria-label="Мобильная навигация" hidden>
-        <a href="/preparaty">Подобрать средство</a>
+        <a href="/preparaty/">Подобрать средство</a>
         {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
         <a href="/#buy">Где купить</a>
       </nav>
-    </header>
+    </section>
 
     <main><slot /></main>
 
-    <footer class="vb-f2t" aria-label="Контакты и навигация">
+    <section id="vb-f2t-contacts" class="vb-f2t" aria-label="Контакты и навигация">
       <div class="vb-f2t__wrap">
         <div class="vb-f2t__top">
-          <a class="vb-f2t__brand" href="/">
-            <img src={logo} alt="Аптека доктора Котлярова" width="350" height="100" />
+          <a class="vb-f2t__brand" href="#top">
+            <img src="/img/adk-horizontal.svg" alt="Аптека доктора Котлярова" width="350" height="100" />
           </a>
           <nav aria-label="Навигация внизу страницы">
             <a href="/#catalog">Препараты</a>
@@ -79,7 +84,7 @@ const navLinks = [
           <a href="#top">В начало страницы</a>
         </div>
       </div>
-    </footer>
+    </section>
 
     <script>
       const toggle = document.querySelector("[data-nav-toggle]");
