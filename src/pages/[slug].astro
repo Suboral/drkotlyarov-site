@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/product.css";
 
 export function getStaticPaths() {
   const products = Object.values(import.meta.glob("../content/products/*.json", { eager: true, import: "default" })) as any[];
@@ -10,112 +11,358 @@ export function getStaticPaths() {
 
 const { product } = Astro.props;
 
-// Гибкие секции: text | facts | table | document
+// Бренд и название: «Агробиовит PROмидор» -> brand «Агробиовит», name «PROмидор»
+const BRANDS = ["Агробиовит", "Крокет", "Крокус", "Фунгобакт", "Плодовяз"];
+const title: string = product.title ?? "";
+const brand = BRANDS.find((b) => title.startsWith(b)) ?? "";
+const name = brand ? title.slice(brand.length).trim() : title;
+
+const gallery: { img: string; label: string }[] =
+  Array.isArray(product.gallery) && product.gallery.length
+    ? product.gallery
+    : product.image
+      ? [{ img: product.image, label: "Лицевая" }]
+      : [];
+
+const packs: { img: string; label: string }[] = Array.isArray(product.packs) ? product.packs : [];
+
+const crops: string[] = Array.isArray(product.crops) ? product.crops : [];
+const diseases: string = product.diseases ?? "";
+const action: string = product.action ?? "";
+const usage: string[] = Array.isArray(product.usage) ? product.usage : [];
+const notes: string[] = Array.isArray(product.notes) ? product.notes : [];
+
+// Гибкие секции из CMS (text/facts/table/document) — выводятся после основных блоков
 const sections: any[] = product.sections ?? [];
+
+const symptoms = product.symptoms?.items?.length ? product.symptoms : null;
+const benefits: string[] = Array.isArray(product.benefits) ? product.benefits : [];
+const compatibility: { status: string; icon: string; text: string }[] = Array.isArray(product.compatibility) ? product.compatibility : [];
+
+const hasAbout = crops.length > 0 || diseases || action || symptoms || benefits.length > 0;
+const labels: { href: string; label: string }[] = Array.isArray(product.labels) ? product.labels : [];
+const usageFacts: { title: string; text: string }[] = Array.isArray(product.usageFacts) ? product.usageFacts : [];
+const scheduleFacts: { strong?: string; text: string }[] = Array.isArray(product.scheduleFacts) ? product.scheduleFacts : [];
+const hasUsage = usage.length > 0 || notes.length > 0 || labels.length > 0 || usageFacts.length > 0;
+const composition: string[] = Array.isArray(product.composition) ? product.composition : [];
+const storage: string[] = Array.isArray(product.storage) ? product.storage : [];
+const safety: string = product.safety ?? "";
+const hasReference = compatibility.length > 0 || composition.length > 0 || storage.length > 0 || safety;
 ---
 
 <BaseLayout title={`${product.title} — Аптека доктора Котлярова`} description={product.summary}>
-  <article class="product-page">
+  <!-- ============ Препарат и упаковка ============ -->
+  <section class="vb-g8m" id="vb-g8m-hero" aria-labelledby="product-title">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Хлебные крошки">
-        <a href="/">Главная</a> / <a href="/preparaty">Препараты</a> / <span>{product.title}</span>
-      </nav>
+      <a class="back" href="/preparaty/">← К каталогу препаратов</a>
+      <section class="hero" aria-labelledby="product-title">
+        <div class="intro">
+          {brand && <p class="brand">{brand}</p>}
+          <h1 id="product-title">{name}</h1>
+          <p class="lead">{product.summary}</p>
 
-      <div class="product-head">
-        <div class="product-head__copy">
-          {product.category && <p class="product-cat">{product.category}</p>}
-          <h1 class="product-title">{product.title}</h1>
-          <p class="product-summary">{product.summary}</p>
-          {product.status === "review" && (
-            <p class="product-notice">
-              Инструкции и нормы применения появятся после сверки с актуальной официальной этикеткой.
-            </p>
+          {packs.length > 0 && (
+            <>
+              <p class="vb-g8m__pack-caption" id="vb-g8m-pack-caption">Упаковка</p>
+              <div class="pack-options vb-g8m__pack-options" role="group" aria-labelledby="vb-g8m-pack-caption">
+                {packs.map((p, i) => (
+                  <button type="button" data-pack={i} aria-pressed={i === 0 ? "true" : "false"}>
+                    <img src={p.img} alt="" />
+                    <span>{p.label}</span>
+                  </button>
+                ))}
+              </div>
+            </>
           )}
         </div>
-        {product.image && (
-          <div class="product-head__pic">
-            <img src={product.image} alt={product.title} />
+
+        {gallery.length > 0 && (
+          <div class="gallery" id="photos" aria-label="Фотографии упаковки">
+            {gallery.length > 1 && (
+              <div class="gallery-options" role="group" aria-label="Сторона упаковки">
+                {gallery.map((g, i) => (
+                  <button type="button" data-side={i} aria-pressed={i === 0 ? "true" : "false"}>
+                    <img src={g.img} alt="" />
+                    <span>{g.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <figure class="photo">
+              <a id="large-photo" aria-label="Открыть фото упаковки крупно" href={gallery[0].img} target="_blank" rel="noopener noreferrer">
+                <img id="package-photo" src={gallery[0].img} alt={product.title} />
+                <span class="zoom-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10.5" cy="10.5" r="5.5"></circle>
+                    <path d="m15 15 4 4M8 10.5h5m-2.5-2.5v5"></path>
+                  </svg>
+                </span>
+              </a>
+            </figure>
           </div>
         )}
-      </div>
 
-      {sections.length > 0 && (
-        <div class="product-sections">
-          {sections.map((section: any) => (
-            <section class="product-section">
-              {section.heading && <h2>{section.heading}</h2>}
-              {section.type === "text" && <p>{section.text}</p>}
-              {section.type === "facts" && (
-                <ul>
-                  {(section.items ?? []).map((item: string) => <li>{item}</li>)}
-                </ul>
-              )}
-              {section.type === "table" && (
-                <div class="table-scroll">
-                  <table>
-                    <tbody>
-                      {(section.items ?? []).map((row: any) => (
-                        <tr><th scope="row">{row.parameter}</th><td>{row.value}</td></tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {section.type === "document" && (
-                <>
-                  {section.text && <p>{section.text}</p>}
-                  {section.file && (
-                    <p><a class="product-doc" href={section.file}>Открыть документ</a></p>
-                  )}
-                </>
-              )}
-            </section>
-          ))}
+        <div class="actions">
+          <a class="purchase" id="wildberries" href={product.wb_url ?? "https://www.wildberries.ru/"} target="_blank" rel="noopener noreferrer">
+            Купить на Wildberries <span aria-hidden="true">↗</span>
+          </a>
+          {hasUsage && <a class="jump" href="#apply">Как применять ↓</a>}
         </div>
-      )}
-
-      <div class="product-foot">
-        <a class="btn" href="/preparaty"><span>Вернуться в каталог</span></a>
-        <a class="btn btn--outline" href="/#buy"><span>Где купить</span></a>
-      </div>
+      </section>
     </div>
-  </article>
+  </section>
+
+  <!-- ============ Разделы карточки ============ -->
+  <section class="vb-j3s" id="vb-j3s-nav" aria-label="Разделы карточки">
+    <div class="wrap">
+      <nav class="sections" aria-label="Разделы страницы">
+        {hasAbout && <a href="#about">О препарате</a>}
+        {hasUsage && <a href="#apply">Применение</a>}
+        {hasReference && <a href="#composition">Состав и хранение</a>}
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ О препарате ============ -->
+  {hasAbout && (
+    <section class="vb-b4o" id="vb-b4o-about" aria-labelledby="about-title">
+      <div class="wrap">
+        <section class="section about" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">Для каких растений и от каких болезней</h2>
+          <dl>
+            {crops.length > 0 && (
+              <div>
+                <dt>Культуры</dt>
+                <dd>
+                  <ul class="crop-list" role="list">
+                    {crops.map((c) => <li>{c}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            )}
+            {diseases && (
+              <div>
+                <dt>Болезни</dt>
+                <dd>{diseases}</dd>
+              </div>
+            )}
+          </dl>
+          {action && (
+            <p class="action-description">
+              <strong>Как действует.</strong> {action}
+            </p>
+          )}
+
+          {symptoms && (
+            <section class="vb-b4o__symptoms" aria-labelledby="vb-b4o-symptoms-title">
+              <h3 id="vb-b4o-symptoms-title">{symptoms.title}</h3>
+              <div class="vb-b4o__symptom-photos">
+                {symptoms.items.map((s: any) => (
+                  <figure>
+                    <img src={s.img} width="400" height="400" loading="lazy" decoding="async" alt={s.alt} />
+                    <figcaption>{s.label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {benefits.length > 0 && (
+            <div class="benefits">
+              <h3>Преимущества</h3>
+              <ul role="list">
+                {benefits.map((b) => (
+                  <li>
+                    <span class="benefit-icon" aria-hidden="true">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 17 5 5 10-11"></path>
+                      </svg>
+                    </span>
+                    <span set:html={b} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {usageFacts.length > 0 && (
+            <section class="vb-b4o__usage-facts">
+              {usageFacts.map((f) => (
+                <>
+                  <h3>{f.title}</h3>
+                  <ul role="list">
+                    <li>
+                      <span class="vb-b4o__usage-symbol" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 2.5 20 6v5.6c0 4.5-3.2 7.8-8 10-4.8-2.2-8-5.5-8-10V6l8-3.5Zm-3.5 9.5 2.3 2.3 4.8-5"></path>
+                        </svg>
+                      </span>
+                      <div><p set:html={f.text} /></div>
+                    </li>
+                  </ul>
+                </>
+              ))}
+            </section>
+          )}
+        </section>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ Приготовление и применение ============ -->
+  {hasUsage && (
+    <section class="vb-r7a" id="vb-r7a-apply" aria-labelledby="apply-title">
+      <div class="wrap">
+        <section class="section guide" id="apply" aria-labelledby="apply-title">
+          <div class="guide-head">
+            <h2 id="apply-title">Приготовление и применение препарата</h2>
+          </div>
+          <div class="vb-r7a__pack-instructions">
+            {usage.map((u) => <p set:html={u} />)}
+            {labels.length > 0 && (
+              <p class="vb-r7a__pack-links">
+                {labels.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}
+              </p>
+            )}
+          </div>
+          {notes.map((n) => <p class="guide-note" set:html={n} />)}
+
+          {scheduleFacts.length > 0 && (
+            <section class="vb-r7a__usage-facts">
+              <h3>График и условия применения</h3>
+              <ul role="list">
+                {scheduleFacts.map((f) => (
+                  <li>
+                    <span class="vb-r7a__usage-symbol" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM12 7v5l3 2"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      {f.strong && <strong>{f.strong}</strong>}
+                      <p set:html={f.text} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </section>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ Совместимость, состав и хранение ============ -->
+  {hasReference && (
+    <section class="vb-s6c" id="vb-s6c-reference" aria-labelledby="reference-title">
+      <div class="wrap">
+        <section class="section reference" id="composition" aria-labelledby="reference-title">
+          <div class="adk-reference adk-reference__body" data-adk-reference="common">
+            <h2 id="reference-title">Совместимость, состав и хранение</h2>
+            <div class="adk-reference__columns">
+              {compatibility.length > 0 && (
+                <section id="compatibility" aria-labelledby="adk-reference-compatibility">
+                  <h3 id="adk-reference-compatibility">Совместимость</h3>
+                  <ul role="list" class="adk-reference__compat">
+                    {compatibility.map((item) => (
+                      <li class="adk-reference__item">
+                        <img src={item.icon} alt="" loading="lazy" decoding="async" class="adk-reference__icon" width="52" height="52" />
+                        <div>
+                          <strong>{item.status}</strong>
+                          <p>{item.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {composition.length > 0 && (
+                <section aria-labelledby="adk-reference-ingredients">
+                  <h3 id="adk-reference-ingredients">Состав</h3>
+                  {composition.map((p) => <p set:html={p} />)}
+                </section>
+              )}
+            </div>
+            {(storage.length > 0 || safety) && (
+              <div class="adk-reference__columns adk-reference__secondary">
+                {storage.length > 0 && (
+                  <section id="storage" aria-labelledby="adk-reference-storage">
+                    <h3 id="adk-reference-storage">Хранение</h3>
+                    {storage.map((p) => <p set:html={p} />)}
+                  </section>
+                )}
+                {safety && (
+                  <section id="adk-reference-precautions" aria-labelledby="adk-reference-safety">
+                    <h3 id="adk-reference-safety">Меры предосторожности</h3>
+                    <p set:html={safety} />
+                  </section>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ Дополнительные разделы (гибкие из CMS) ============ -->
+  {sections.length > 0 && (
+    <section class="vb-s6c" id="vb-s6c-extra" aria-labelledby="extra-title">
+      <div class="wrap">
+        <section class="section reference" id="extra" aria-labelledby="extra-title">
+          <div class="adk-reference adk-reference__body" data-adk-reference="extra">
+            <h2 id="extra-title">Дополнительная информация</h2>
+            {sections.map((section: any) => (
+              <div class="adk-reference__section">
+                {section.heading && <h3>{section.heading}</h3>}
+                {section.type === "text" && <p>{section.text}</p>}
+                {section.type === "facts" && (
+                  <ul role="list">
+                    {(section.items ?? []).map((item: string) => <li>{item}</li>)}
+                  </ul>
+                )}
+                {section.type === "table" && (
+                  <div style="overflow-x:auto">
+                    <table>
+                      <tbody>
+                        {(section.items ?? []).map((row: any) => (
+                          <tr><th scope="row">{row.parameter}</th><td>{row.value}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {section.type === "document" && (
+                  <>
+                    {section.text && <p>{section.text}</p>}
+                    {section.file && <p><a href={section.file}>Открыть документ ↗</a></p>}
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
-<style>
-  .product-page { padding: clamp(24px, 3vw, 42px) 0 90px; }
-  .breadcrumb { font-size: 14px; color: var(--muted); margin-bottom: 26px; }
-  .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .breadcrumb span { color: var(--ink); }
-
-  .product-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 4vw, 60px); align-items: center; margin-bottom: 50px; }
-  .product-cat { font-size: 14px; font-weight: 700; color: #42634a; margin-bottom: 10px; }
-  .product-title { font-size: clamp(36px, 4.8vw, 64px); line-height: 1.05; margin-bottom: 18px; }
-  .product-summary { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--muted); max-width: 60ch; }
-  .product-notice {
-    margin-top: 24px; padding: 14px 18px; border-left: 3px solid #a9c46f;
-    background: #f1f6ec; border-radius: 0 10px 10px 0; font-size: 15px; color: #4d6250;
+<script>
+  // Переключение стороны упаковки в галерее
+  const gallery = document.getElementById("photos");
+  if (gallery) {
+    const photo = document.getElementById("package-photo") as HTMLImageElement | null;
+    const large = document.getElementById("large-photo") as HTMLAnchorElement | null;
+    gallery.querySelectorAll<HTMLButtonElement>("[data-side]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const img = btn.querySelector("img")?.getAttribute("src");
+        if (!img) return;
+        if (photo) photo.src = img;
+        if (large) large.href = img;
+        gallery.querySelectorAll("[data-side]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+      });
+    });
   }
-  .product-head__pic { display: grid; place-items: center; background: #f5f9f2; border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
-  .product-head__pic img { width: 100%; max-height: 380px; object-fit: contain; }
-
-  .product-sections { max-width: 860px; }
-  .product-section { padding: 26px 0; border-top: 1px solid var(--line); }
-  .product-section h2 { font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 14px; }
-  .product-section p { font-size: 17px; line-height: 1.7; color: var(--muted); }
-  .product-section ul { margin: 0; padding-left: 22px; color: var(--muted); line-height: 1.7; font-size: 17px; }
-  .table-scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; min-width: 380px; }
-  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 16px; vertical-align: top; }
-  th { width: 38%; font-weight: 700; color: var(--ink); }
-  td { color: var(--muted); }
-  .product-doc { display: inline-block; font-weight: 700; color: #204e36; text-decoration: underline; text-underline-offset: 4px; }
-
-  .product-foot { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 44px; }
-
-  @media (max-width: 760px) {
-    .product-head { grid-template-columns: 1fr; gap: 24px; }
-    .product-head__pic { order: -1; }
-    .product-head__pic img { max-height: 260px; }
-  }
-</style>
+</script>
