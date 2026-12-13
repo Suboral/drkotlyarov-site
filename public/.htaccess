@@ -1,11 +1,3 @@
-# --- Диагностика ---
-<IfModule mod_headers.c>
-  Header set X-Htaccess-Test "works"
-</IfModule>
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^test-rewrite$ /404.html [R=301,L]
-</IfModule>
 # ============================================================
 # Аптека доктора Котлярова — перенаправления
 # 301 со старых адресов (/shop/<slug>/) на новые (/<slug>/)
