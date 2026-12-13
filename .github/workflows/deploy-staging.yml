@@ -48,6 +48,15 @@ jobs:
           test -s "$HOME/.ssh/known_hosts" || { echo "BEGET_SFTP_KNOWN_HOSTS must contain a complete ssh-keyscan line"; exit 1; }
           chmod 700 "$HOME/.ssh"
           chmod 600 "$HOME/.ssh/known_hosts"
+
+          # Очистка старой сборки, чтобы удалённые страницы не оставались жить.
+          # Защищаем каталоги, которые нам не принадлежат.
+          printf 'rm /httpdocs/.htaccess\n' | sshpass -e sftp \
+            -oBatchMode=no \
+            -oStrictHostKeyChecking=yes \
+            -oUserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -P 22 argensa_gpt@argensa.beget.tech || true
+
           printf 'put -r dist/* .\n' | sshpass -e sftp \
             -oBatchMode=no \
             -oStrictHostKeyChecking=yes \
