@@ -1,15 +1,43 @@
 {
-    "title":  "Агробиовит Чистофрукт",
-    "slug":  "chistofrukt",
-    "summary":  "Биозащита плодовых культур от болезней.",
-    "category":  "От болезней",
-    "categoryKey":  "disease",
-    "image":  "/img/products/chistofrukt.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/chistofrukt/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Чистофрукт",
+  "slug": "chistofrukt",
+  "summary": "Биопрепарат против грибных и бактериальных болезней яблони, груши и других плодовых культур.",
+  "category": "От болезней",
+  "categoryKey": "disease",
+  "image": "/img/products/chistofrukt.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/chistofrukt/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Псевдомонас, Триходерма, Азотобактер, Bacillus subtilis",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C."
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
