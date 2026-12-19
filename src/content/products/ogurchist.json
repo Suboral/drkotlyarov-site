@@ -1,15 +1,41 @@
 {
-    "title":  "Агробиовит Огурчист",
-    "slug":  "ogurchist",
-    "summary":  "Биозащита огурцов и других тыквенных культур.",
-    "category":  "От болезней",
-    "categoryKey":  "disease",
-    "image":  "/img/products/ogurchist.webp",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/ogurchist/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Огурчист",
+  "slug": "ogurchist",
+  "summary": "Биозащита огурцов и других тыквенных культур от болезней",
+  "category": "От болезней",
+  "categoryKey": "disease",
+  "image": "/img/products/ogurchist.webp",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/ogurchist/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "composition": [
+    "На этикетке саше. B. pumilus, Trichoderma spp., Pseudomonas fl., Azotobacter ch. В описании саше указаны Псевдомонада Триходерма Азотобактер Bacillus subtilis В этих двух источниках указаны разные виды Bacillus. Состав сверяйте с этикеткой своей упаковки. Метаболиты. Ферменты, фитогормоны, аминокислоты, полисахариды и биологически активные вещества. Титр — 1 × 10⁸ КОЕ/г."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в тёмном месте в закрытой упаковке при температуре от 0 до +35 °C, отдельно от продуктов, лекарств и кормов."
+  ],
+  "safety": "Класс опасности — 4. Перед обработкой прочитайте этикетку. После работы вымойте руки и лицо.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
