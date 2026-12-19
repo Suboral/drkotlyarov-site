@@ -1,15 +1,42 @@
 {
-    "title":  "Агробиовит Тлейнет",
-    "slug":  "tleynet",
-    "summary":  "Биозащита растений от тли, трипсов и паутинного клеща.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/tleynet.webp",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/tleynet/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Тлейнет",
+  "slug": "tleynet",
+  "summary": "Биопрепарат против тли, трипсов и паутинного клеща",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/tleynet.webp",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/tleynet/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак 300 г"
+    }
+  ],
+  "composition": [
+    "Четыре микроорганизма и их метаболиты: ферменты, фитогормоны, аминокислоты, полисахариды и другие биологически активные вещества. Титр по этикетке — 1 × 10 8 КОЕ/г."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "От 0 до +35 °C, в тёмном месте, в закрытой упаковке, отдельно от пищевых продуктов, лекарств и кормов.",
+    "Храните в месте, недоступном для детей и животных."
+  ],
+  "safety": "Для личного подсобного хозяйства. Класс опасности по этикетке — 4. Используйте рабочую одежду, перчатки и защитные очки. После работы вымойте руки и лицо водой с мылом.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
