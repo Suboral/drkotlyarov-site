@@ -16,58 +16,7 @@ const cultures = [
   { label: "Цветы и домашние растения", slug: "flowers" },
 ];
 
-// Плитки культур — кропы из коллажей crops-1..6.webp, как в эталоне.
-const cultureTiles = [
-  { label: "Яблоко", img: "/img/crops-1.webp", pos: "0% 0%" },
-  { label: "Клубника", img: "/img/crops-1.webp", pos: "100% 100%" },
-  { label: "Вишня", img: "/img/crops-1.webp", pos: "100% 0%" },
-  { label: "Груша", img: "/img/crops-1.webp", pos: "50% 0%" },
-  { label: "Малина", img: "/img/crops-2.webp", pos: "0% 0%" },
-  { label: "Виноград", img: "/img/crops-1.webp", pos: "50% 100%" },
-  { label: "Слива", img: "/img/crops-1.webp", pos: "0% 50%" },
-  { label: "Голубика", img: "/img/crops-2.webp", pos: "100% 0%" },
-  { label: "Персик", img: "/img/crops-1.webp", pos: "100% 50%" },
-  { label: "Ежевика", img: "/img/crops-2.webp", pos: "50% 0%" },
-  { label: "Абрикос", img: "/img/crops-1.webp", pos: "50% 50%" },
-  { label: "Чёрная смородина", img: "/img/crops-2.webp", pos: "0% 50%" },
-  { label: "Айва", img: "/img/crops-1.webp", pos: "0% 100%" },
-  { label: "Красная смородина", img: "/img/crops-2.webp", pos: "50% 50%" },
-  { label: "Облепиха", img: "/img/crops-2.webp", pos: "0% 100%" },
-  { label: "Крыжовник", img: "/img/crops-2.webp", pos: "100% 50%" },
-  { label: "Жимолость", img: "/img/crops-2.webp", pos: "50% 100%" },
-  { label: "Черешня", img: "/img/crops-5.webp", pos: "50% 100%" },
-  { label: "Грецкий орех", img: "/img/crops-2.webp", pos: "100% 100%" },
-  { label: "Ирга", img: "/img/crops-6.webp", pos: "0% 0%" },
-  { label: "Черника", img: "/img/crops-6.webp", pos: "50% 0%" },
-  { label: "Арбуз", img: "/img/crops-5.webp", pos: "50% 0%" },
-  { label: "Дыня", img: "/img/crops-5.webp", pos: "100% 0%" },
-  { label: "Томат", img: "/img/crops-3.webp", pos: "0% 0%" },
-  { label: "Огурец", img: "/img/crops-3.webp", pos: "50% 0%" },
-  { label: "Картофель", img: "/img/crops-3.webp", pos: "100% 0%" },
-  { label: "Белокочанная капуста", img: "/img/crops-3.webp", pos: "100% 50%" },
-  { label: "Кабачок", img: "/img/crops-4.webp", pos: "100% 100%" },
-  { label: "Сладкий перец", img: "/img/crops-3.webp", pos: "50% 50%" },
-  { label: "Цветная капуста", img: "/img/crops-3.webp", pos: "50% 100%" },
-  { label: "Баклажан", img: "/img/crops-3.webp", pos: "0% 50%" },
-  { label: "Свёкла", img: "/img/crops-4.webp", pos: "0% 0%" },
-  { label: "Петрушка", img: "/img/crops-4.webp", pos: "0% 100%" },
-  { label: "Морковь", img: "/img/crops-3.webp", pos: "100% 100%" },
-  { label: "Брокколи", img: "/img/crops-3.webp", pos: "0% 100%" },
-  { label: "Репчатый лук", img: "/img/crops-4.webp", pos: "50% 0%" },
-  { label: "Тыква", img: "/img/crops-5.webp", pos: "0% 0%" },
-  { label: "Чеснок", img: "/img/crops-4.webp", pos: "100% 0%" },
-  { label: "Редис", img: "/img/crops-4.webp", pos: "0% 50%" },
-  { label: "Листовой салат", img: "/img/crops-4.webp", pos: "50% 50%" },
-  { label: "Укроп", img: "/img/crops-4.webp", pos: "100% 50%" },
-  { label: "Шпинат", img: "/img/crops-4.webp", pos: "50% 100%" },
-  { label: "Патиссон", img: "/img/crops-5.webp", pos: "0% 50%" },
-  { label: "Горох", img: "/img/crops-5.webp", pos: "50% 50%" },
-  { label: "Стручковая фасоль", img: "/img/crops-5.webp", pos: "100% 50%" },
-  { label: "Кукуруза", img: "/img/crops-5.webp", pos: "0% 100%" },
-  { label: "Кольраби", img: "/img/crops-5.webp", pos: "100% 100%" },
-  { label: "Момордика", img: "/img/crops-6.webp", pos: "100% 0%" },
-  { label: "Чайот", img: "/img/crops-6.webp", pos: "0% 50%" },
-];
+
 
 const stages = [
   {
@@ -199,30 +148,17 @@ const buySteps = [
         <p class="vb-c3s__intro">Выберите культуру, чтобы посмотреть подходящие препараты.</p>
       </div>
       <div class="vb-c3s__controls">
-        <button class="vb-c3s__control t-btnflex t-btnflex_sm" type="button" data-culture-list aria-haspopup="dialog">
+        <button class="vb-c3s__control t-btnflex t-btnflex_sm" type="button" data-vb-c3s-list aria-haspopup="dialog">
           <span class="t-btnflex__text">Все культуры</span>
         </button>
-        <button class="vb-c3s__control vb-c3s__control--motion t-btnflex t-btnflex_sm" type="button" data-culture-motion>
+        <button class="vb-c3s__control vb-c3s__control--motion t-btnflex t-btnflex_sm" type="button" data-vb-c3s-motion>
           <span class="t-btnflex__text">Пауза</span>
         </button>
       </div>
     </header>
     <div class="vb-c3s__lanes" role="group" aria-label="Фотографии культур">
-      <div class="vb-c3s__lane">
-        <div class="vb-c3s__track">
-          <div class="vb-c3s__cycle">
-          {cultureTiles.map((t) => (
-            <a
-              class="vb-c3s__tile"
-              href="/preparaty/"
-              style={`--crop-photo:url("${t.img}");--crop-position:${t.pos};`}
-            >
-              <span class="vb-c3s__caption">{t.label}</span>
-            </a>
-          ))}
-          </div>
-        </div>
-      </div>
+      <div class="vb-c3s__lane"><div class="vb-c3s__track"></div></div>
+      <div class="vb-c3s__lane"><div class="vb-c3s__track"></div></div>
     </div>
     <div class="vb-c3s__wrap vb-c3s__footer">
       <details class="vb-c3s__guides">
@@ -402,72 +338,258 @@ const buySteps = [
 </BaseLayout>
 
 <script>
-  // --- Плитки культур: «Все культуры» открывает модалку со списком ---
-  const cultureDialog = document.querySelector(".vb-c3s__dialog");
-  const cultureList = document.querySelector("[data-culture-list]");
-  const cultureMotion = document.querySelector("[data-culture-motion]");
-  if (cultureDialog && cultureList) {
-    const body = cultureDialog.querySelector(".vb-c3s__dialog-body");
-    const title = cultureDialog.querySelector("#vb-c3s-dialog-title");
-    const tiles = Array.from(document.querySelectorAll(".vb-c3s__tile"));
-    const groups = new Map();
-    tiles.forEach((t) => {
-      const label = t.querySelector(".vb-c3s__caption")?.textContent?.trim() ?? "";
-      if (!label) return;
-      const first = label[0].toUpperCase();
-      if (!groups.has(first)) groups.set(first, []);
-      groups.get(first).push(label);
+(function () {
+  const root = document.getElementById('vb-c3s-plants');
+  if (!root) return;
+  const atlases = ["/img/crops-1.webp","/img/crops-2.webp","/img/crops-3.webp","/img/crops-4.webp","/img/crops-5.webp","/img/crops-6.webp"];
+  const crops = [{"name":"Яблоко","group":"fruit","specific":["chistofrukt","antizhorka"],"care":"orchard","atlas":0,"cell":0},{"name":"Груша","group":"fruit","specific":["chistofrukt","antizhorka"],"care":"orchard","atlas":0,"cell":1},{"name":"Вишня","group":"fruit","specific":["chistofrukt"],"care":"fruit","atlas":0,"cell":2},{"name":"Слива","group":"fruit","specific":["chistofrukt","antizhorka"],"care":"fruit","atlas":0,"cell":3},{"name":"Абрикос","group":"fruit","specific":["chistofrukt","antizhorka"],"care":"fruit","atlas":0,"cell":4},{"name":"Персик","group":"fruit","specific":["chistofrukt","antizhorka"],"care":"fruit","atlas":0,"cell":5},{"name":"Айва","group":"fruit","specific":["chistofrukt","antizhorka"],"care":"fruit","atlas":0,"cell":6},{"name":"Виноград","group":"fruit","specific":[],"care":"","atlas":0,"cell":7},{"name":"Клубника","group":"berry","specific":["zdorovaya-yagoda"],"care":"strawberry","atlas":0,"cell":8},{"name":"Малина","group":"berry","specific":["zdorovaya-yagoda"],"care":"berries","atlas":1,"cell":0},{"name":"Ежевика","group":"berry","specific":["zdorovaya-yagoda"],"care":"berries","atlas":1,"cell":1},{"name":"Голубика","group":"berry","specific":["zdorovaya-yagoda"],"care":"berries","atlas":1,"cell":2},{"name":"Чёрная смородина","group":"berry","specific":["zdorovaya-yagoda"],"care":"berries","atlas":1,"cell":3},{"name":"Красная смородина","group":"berry","specific":["zdorovaya-yagoda"],"care":"berries","atlas":1,"cell":4},{"name":"Крыжовник","group":"berry","specific":[],"care":"berries","atlas":1,"cell":5},{"name":"Облепиха","group":"berry","specific":["zdorovaya-yagoda"],"care":"berries","atlas":1,"cell":6},{"name":"Жимолость","group":"berry","specific":[],"care":"berries","atlas":1,"cell":7},{"name":"Грецкий орех","group":"fruit","specific":["antizhorka","zdorovaya-yagoda"],"care":"","atlas":1,"cell":8},{"name":"Томат","group":"veg","specific":["promidor","agrobiovit-ovoschnoy"],"care":"tomato","atlas":2,"cell":0},{"name":"Огурец","group":"veg","specific":["ogurchist","agrobiovit-ovoschnoy"],"care":"cucumber","atlas":2,"cell":1},{"name":"Картофель","group":"veg","specific":["promidor","agrobiovit-ovoschnoy","smerzhuk"],"care":"potato","atlas":2,"cell":2},{"name":"Баклажан","group":"veg","specific":["promidor","smerzhuk","agrobiovit-ovoschnoy"],"care":"","atlas":2,"cell":3},{"name":"Сладкий перец","group":"veg","specific":["promidor","agrobiovit-ovoschnoy"],"care":"","atlas":2,"cell":4},{"name":"Белокочанная капуста","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"cabbage","atlas":2,"cell":5},{"name":"Брокколи","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":2,"cell":6},{"name":"Цветная капуста","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":2,"cell":7},{"name":"Морковь","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":2,"cell":8},{"name":"Свёкла","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":0},{"name":"Репчатый лук","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":1},{"name":"Чеснок","group":"veg","specific":[],"care":"","atlas":3,"cell":2},{"name":"Редис","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":3},{"name":"Листовой салат","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":4},{"name":"Укроп","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":5},{"name":"Петрушка","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":6},{"name":"Шпинат","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":3,"cell":7},{"name":"Кабачок","group":"veg","specific":["ogurchist"],"care":"","atlas":3,"cell":8},{"name":"Тыква","group":"veg","specific":["ogurchist"],"care":"","atlas":4,"cell":0},{"name":"Арбуз","group":"melon","specific":["ogurchist"],"care":"","atlas":4,"cell":1},{"name":"Дыня","group":"melon","specific":["ogurchist"],"care":"","atlas":4,"cell":2},{"name":"Патиссон","group":"veg","specific":["ogurchist"],"care":"","atlas":4,"cell":3},{"name":"Горох","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":4,"cell":4},{"name":"Стручковая фасоль","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":4,"cell":5},{"name":"Кукуруза","group":"veg","specific":[],"care":"","atlas":4,"cell":6},{"name":"Черешня","group":"fruit","specific":["chistofrukt"],"care":"fruit","atlas":4,"cell":7},{"name":"Кольраби","group":"veg","specific":["agrobiovit-ovoschnoy"],"care":"","atlas":4,"cell":8},{"name":"Ирга","group":"berry","care":"","specific":["zdorovaya-yagoda"],"atlas":5,"cell":0},{"name":"Черника","group":"berry","care":"","specific":["zdorovaya-yagoda"],"atlas":5,"cell":1},{"name":"Момордика","group":"melon","care":"","specific":["ogurchist"],"atlas":5,"cell":2},{"name":"Чайот","group":"melon","care":"","specific":["ogurchist"],"atlas":5,"cell":3}];
+  const products = {"promidor":{"title":"Агробиовит PROмидор","description":"Биозащита томатов и других паслёновых культур."},"ogurchist":{"title":"Агробиовит Огурчист","description":"Биозащита огурцов и других тыквенных культур."},"zdorovaya-yagoda":{"title":"Агробиовит Здоровая ягода","description":"Биозащита ягодных культур от болезней."},"agrobiovit-ovoschnoy":{"title":"Агробиовит Овощной","description":"Биозащита овощных культур от болезней."},"antizhorka":{"title":"Агробиовит Антижорка","description":"Биопрепарат для защиты от плодожорки."},"kroket-kalibor":{"title":"Крокет Калибор","description":"Микроудобрение для поддержания питания растений."},"kroket-progress":{"title":"Крокет Прогресс","description":"Микроудобрение для опрыскивания на начальных этапах роста растений."},"krokus-plodovo-yagodny":{"title":"Крокус Плодово-ягодный","description":"Средство для ухода за плодовыми и ягодными культурами."},"krokus-ovoschnoy":{"title":"Крокус Овощной","description":"Средство для ухода за овощными культурами."},"plodovyaz":{"title":"Плодовяз","description":"Регулятор роста растений."},"smerzhuk":{"title":"Агробиовит Смержук","description":"Биозащита от колорадского жука."},"chistofrukt":{"title":"Агробиовит Чистофрукт","description":"Биозащита плодовых культур от болезней."}};
+  const groups = {
+    fruit: ['Фрукты и орехи', ['krokus-plodovo-yagodny','kroket-progress','plodovyaz']],
+    berry: ['Ягоды', ['krokus-plodovo-yagodny','kroket-progress','plodovyaz']],
+    veg: ['Овощи и зелень', ['krokus-ovoschnoy','kroket-progress','kroket-kalibor']],
+    melon: ['Бахчевые', ['kroket-progress','plodovyaz']]
+  };
+  const rowOrder = [
+    [0,8,2,1,9,7,3,11,5,10,4,12,6,13,15,14,16,43,17,45,46,37,38],
+    [18,19,20,23,35,22,25,21,27,33,26,24,28,36,29,30,31,32,34,39,40,41,42,44,47,48]
+  ];
+  const lanes = [...root.querySelectorAll('.vb-c3s__lane')];
+  const laneArea = root.querySelector('.vb-c3s__lanes');
+  const motion = root.querySelector('[data-vb-c3s-motion]');
+  const all = root.querySelector('[data-vb-c3s-list]');
+  const dialog = root.querySelector('.vb-c3s__dialog');
+  const heading = root.querySelector('#vb-c3s-dialog-title');
+  const subtitle = root.querySelector('.vb-c3s__dialog-subtitle');
+  const thumb = root.querySelector('.vb-c3s__thumb');
+  const body = root.querySelector('.vb-c3s__dialog-body');
+  const footer = root.querySelector('.vb-c3s__dialog-foot');
+  const care = root.querySelector('.vb-c3s__care');
+  const close = root.querySelector('.vb-c3s__close');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduce.matches;
+  let inView = false;
+  let holdUntil = 0;
+  let touchInput = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  root.addEventListener('keydown', () => { touchInput = false; },true);
+  let previousTime = 0;
+  let frame = 0;
+  let opener;
+
+  function element(tag, className, value) {
+    const item = document.createElement(tag);
+    item.className = className;
+    if (value) item.textContent = value;
+    if (tag === 'button') item.type = 'button';
+    return item;
+  }
+  function photo(item, crop) {
+    item.style.setProperty('--crop-photo', 'url("' + atlases[crop.atlas] + '")');
+    item.style.setProperty('--crop-position', (crop.cell % 3 * 50) + '% ' + (Math.floor(crop.cell / 3) * 50) + '%');
+  }
+  function show(title, trigger) {
+    heading.textContent = title;
+    if (!dialog.open) {
+      opener = trigger;
+      dialog.showModal();
+    }
+    dialog.scrollTop = 0;
+    close.focus({preventScroll:true});
+  }
+  function productList(index, trigger) {
+    const crop = crops[index];
+    const entries = [...new Set([...crop.specific,...groups[crop.group][1]])].map(slug => {
+      const product = products[slug];
+      const link = element('a','vb-c3s__product');
+      link.href = '/' + slug + '/';
+      const arrow = element('span','','↗');
+      arrow.setAttribute('aria-hidden','true');
+      link.append(element('strong','',product.title),element('p','',product.description),arrow);
+      return link;
     });
-    if (body) {
-      body.innerHTML = "";
-      [...groups.keys()].sort().forEach((letter) => {
-        const group = document.createElement("div");
-        group.className = "vb-c3s__list-group";
-        const h4 = document.createElement("h4");
-        h4.textContent = letter;
-        const grid = document.createElement("div");
-        grid.className = "vb-c3s__list-grid";
-        groups.get(letter).forEach((label) => {
-          const a = document.createElement("a");
-          a.className = "vb-c3s__crop-link";
-          a.href = "/preparaty/";
-          a.textContent = label;
-          grid.appendChild(a);
+    body.replaceChildren(...entries);
+    photo(thumb,crop);
+    subtitle.hidden = thumb.hidden = footer.hidden = false;
+    care.hidden = !crop.care;
+    if (crop.care) care.href = '/?culture=' + crop.care + '#care';
+    show(crop.name,trigger);
+  }
+  function allCrops(trigger) {
+    const sections = Object.keys(groups).map(group => {
+      const section = element('section','vb-c3s__list-group');
+      const grid = element('div','vb-c3s__list-grid');
+      crops.map((crop,index) => ({...crop,index})).filter(crop => crop.group === group)
+        .sort((a,b) => a.name.localeCompare(b.name,'ru')).forEach(crop => {
+          const button = element('button','vb-c3s__crop-link t-btnflex t-btnflex_sm');
+          button.append(element('span','t-btnflex__text',crop.name));
+          button.addEventListener('click',() => productList(crop.index,trigger));
+          grid.append(button);
         });
-        group.appendChild(h4);
-        group.appendChild(grid);
-        body.appendChild(group);
+      section.append(element('h4','',groups[group][0]),grid);
+      return section;
+    });
+    body.replaceChildren(...sections);
+    subtitle.hidden = thumb.hidden = footer.hidden = true;
+    show('Все культуры',trigger);
+  }
+  const rows = lanes.map((lane,row) => {
+    const track = lane.firstElementChild;
+    const cycle = element('div','vb-c3s__cycle');
+    rowOrder[row].forEach(index => {
+      const crop = crops[index];
+      const button = element('button','vb-c3s__tile t-btnflex t-btnflex_sm');
+      button.dataset.crop = index;
+      button.setAttribute('aria-haspopup','dialog');
+      photo(button,crop);
+      button.append(element('span','vb-c3s__caption t-btnflex__text',crop.name));
+      cycle.append(button);
+    });
+    const repeat = cycle.cloneNode(true);
+    repeat.setAttribute('aria-hidden','true');
+    repeat.querySelectorAll('button').forEach(button => button.tabIndex = -1);
+    track.append(cycle,repeat);
+    lane.addEventListener('click',event => {
+      const button = event.target.closest('[data-crop]');
+      if (button) productList(Number(button.dataset.crop),button);
+    });
+    const state = {
+      lane,track,length:0,position:0,base:0,native:true,hovered:false,drag:null,touchUntil:0,
+      speed:row === 0 ? 34.8 : 25
+    };
+    const measure = () => {
+      state.length = repeat.getBoundingClientRect().left - cycle.getBoundingClientRect().left;
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(cycle);
+    resize.observe(lane);
+
+    let suppressClick = false;
+    lane.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+    lane.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') state.hovered = true;
+    });
+    lane.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      state.hovered = false;
+      if (!state.drag?.active) state.drag = null;
+    });
+    lane.addEventListener('pointerdown', event => {
+      touchInput = event.pointerType !== 'mouse';
+      if (touchInput) {
+        useNativeScroll(state);
+        state.hovered = false;
+        state.touchUntil = performance.now() + 1000;
+        return;
+      }
+      if (event.button !== 0) return;
+      suppressClick = false;
+      state.drag = {id:event.pointerId,x:event.clientX,position:0,active:false};
+    });
+    lane.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' && state.native) {
+        state.touchUntil = performance.now() + 1000;
+        return;
+      }
+      const drag = state.drag;
+      if (!drag || event.pointerId !== drag.id || !state.length) return;
+      const distance = event.clientX - drag.x;
+      if (!drag.active) {
+        if (Math.abs(distance) < 5) return;
+        resumeTrack(state);
+        drag.active = true;
+        drag.position = state.position;
+        suppressClick = true;
+        lane.setPointerCapture(drag.id);
+        lane.classList.add('vb-c3s__lane--dragging');
+      }
+      drawTrack(state,drag.position - distance);
+    });
+    function endDrag(event) {
+      if (event.pointerId !== state.drag?.id) return;
+      state.drag = null;
+      lane.classList.remove('vb-c3s__lane--dragging');
+      state.hovered = lane.matches(':hover');
+    }
+    function finishPointer(event) {
+      endDrag(event);
+      if (event.pointerType !== 'mouse') state.touchUntil = performance.now() + 480;
+    }
+    lane.addEventListener('pointerup',finishPointer);
+    lane.addEventListener('pointercancel',finishPointer);
+    lane.addEventListener('lostpointercapture',finishPointer);
+    lane.addEventListener('scroll',() => {
+      if (touchInput && state.native) state.touchUntil = performance.now() + 480;
+    },{passive:true});
+    lane.addEventListener('wheel', event => {
+      if (!event.deltaX && !event.shiftKey) return;
+      useNativeScroll(state);
+      holdUntil = performance.now() + 1000;
+    },{passive:true});
+    lane.addEventListener('focusin', event => {
+      if (touchInput || !event.target.matches(':focus-visible')) return;
+      useNativeScroll(state);
+      event.target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    });
+    return state;
+  });
+  function syncMotion() {
+    motion.querySelector('span').textContent = paused ? 'Продолжить' : 'Пауза';
+  }
+  function resumeTrack(row) {
+    if (!row.native) return;
+    row.base = row.lane.scrollLeft;
+    row.position = row.base;
+    row.native = false;
+  }
+  function drawTrack(row, position) {
+    row.position = ((position % row.length) + row.length) % row.length;
+    row.track.style.transform = 'translate3d(' + (row.base - row.position) + 'px,0,0)';
+  }
+  // Transfer the visual position to the scroll container for touch, wheel and keyboard input.
+  function useNativeScroll(row) {
+    if (row.native) return;
+    row.track.style.transform = '';
+    row.lane.scrollLeft = row.position;
+    row.native = true;
+  }
+  function animate(time) {
+    frame = 0;
+    if (!inView) return;
+    const delta = previousTime ? Math.min(time - previousTime,40) / 1000 : 0;
+    previousTime = time;
+    if (!paused && !dialog.open && time >= holdUntil) {
+      rows.forEach(row => {
+        if (!row.length || row.hovered || row.drag?.active || time < row.touchUntil || (!touchInput && row.lane.querySelector(':focus-visible'))) return;
+        resumeTrack(row);
+        drawTrack(row,row.position + row.speed * delta);
       });
     }
-    if (title) title.textContent = "Все культуры";
-    cultureList.addEventListener("click", () => cultureDialog.showModal());
-    cultureDialog.querySelector(".vb-c3s__close")?.addEventListener("click", () => cultureDialog.close());
-    cultureDialog.addEventListener("click", (e) => {
-      if (e.target === cultureDialog) cultureDialog.close();
-    });
+    frame = requestAnimationFrame(animate);
   }
+  motion.addEventListener('click',() => { paused = !paused; syncMotion(); });
+  reduce.addEventListener('change',e => { paused = e.matches; syncMotion(); });
+  all.addEventListener('click',() => allCrops(all));
+  close.addEventListener('click',() => dialog.close());
+  root.querySelector('.vb-c3s__back').addEventListener('click',() => allCrops(opener));
+  dialog.addEventListener('close',() => opener?.focus({preventScroll:true}));
+  dialog.addEventListener('click',event => { if (event.target === dialog) dialog.close(); });
+  care.addEventListener('click',() => dialog.close());
+  syncMotion();
+  const observer = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    previousTime = 0;
+    if (inView && !frame) frame = requestAnimationFrame(animate);
+  });
+  observer.observe(laneArea);
+})();
 
-  // --- Автопрокрутка ленты культур с кнопкой «Пауза» ---
-  const lane = document.querySelector(".vb-c3s__lane");
-  if (lane && cultureMotion) {
-    let paused = false;
-    let raf = 0;
-    const step = () => {
-      if (!paused) {
-        lane.scrollLeft += 0.35;
-        const half = lane.scrollWidth / 2;
-        if (half > 0 && lane.scrollLeft >= half) lane.scrollLeft -= half;
-      }
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    cultureMotion.addEventListener("click", () => {
-      paused = !paused;
-      const txt = cultureMotion.querySelector(".t-btnflex__text");
-      if (txt) txt.textContent = paused ? "Продолжить" : "Пауза";
-    });
-  }
-
+  // --- Табы «Схемы ухода» ---
   const stages = document.querySelector("[data-stages]");
   const panel = document.querySelector("[data-stage-panel]");
   if (stages && panel) {
