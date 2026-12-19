@@ -1,15 +1,52 @@
 {
-    "title":  "Крокет Калибор",
-    "slug":  "kroket-kalibor",
-    "summary":  "Микроудобрение для поддержания питания растений.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/kroket-kalibor.jpg",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/kroket-kalibor/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Крокет Калибор",
+  "slug": "kroket-kalibor",
+  "summary": "Микроудобрение для поддержания питания растений.",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/kroket-kalibor.jpg",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/kroket-kalibor/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Для овощных, плодовых, ягодных и декоративных культур, а также винограда."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Дой-пак 100 г"
+    },
+    {
+      "label": "Дой-пак 200 г"
+    },
+    {
+      "label": "Дой-пак 300 г"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Также в составе аминокислоты, органические кислоты и микроорганизмы."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от +4 до +35 °C.",
+    "Дой-пак 100 г · Дой-пак 200 г · Дой-пак 300 г"
+  ],
+  "safety": "Меры предосторожности указаны на этикетке препарата.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
