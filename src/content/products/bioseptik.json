@@ -1,15 +1,50 @@
 {
-    "title":  "Агробиовит БиоСептик",
-    "slug":  "bioseptik",
-    "summary":  "Биопрепарат для ухода за септиками и дачными туалетами.",
-    "category":  "Почва и участок",
-    "categoryKey":  "soil",
-    "image":  "/img/products/bioseptik.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/bioseptik/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит БиоСептик",
+  "slug": "bioseptik",
+  "summary": "Биопрепарат для ухода за септиками и дачными туалетами.",
+  "category": "Почва и участок",
+  "categoryKey": "soil",
+  "image": "/img/products/bioseptik.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/bioseptik/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Для ухода за септиками, выгребными ямами, уличными туалетами и биотуалетами."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак 300 г"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Четыре микроорганизма и продукты их жизнедеятельности."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Храните герметично закрытую упаковку в тёмном месте при температуре от 0 до +35 °C, отдельно от продуктов, лекарств и кормов, вне доступа детей и животных.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Саше-пакет 20 г · Дой-пак 300 г"
+  ],
+  "safety": "Используйте рабочую одежду, перчатки и защитные очки.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
