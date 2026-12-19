@@ -462,3 +462,9 @@ body [class^="vb-"][class*="__wrap"]{width:min(1420px,calc(100% - clamp(32px,6%,
 @media(max-width:959px){.vb-f2t__top{flex-wrap:wrap;}.vb-f2t__brand{max-width:220px;}.vb-f2t nav{order:3;width:100%;}}
 @media(max-width:639px){.vb-f2t{padding:35px 0 24px;}.vb-f2t__top{gap:25px;}.vb-f2t nav{column-gap:22px;row-gap:14px;}.vb-f2t__bottom{flex-direction:column;gap:15px;}}
 
+
+/* --- Ссылки в блоке Wildberries (правки по ТЗ) --- */
+.vb-w9d .vb-w9d__shop-link { display: inline-block; font-size: 17px; font-weight: 700; color: #7d2f85; text-decoration: underline; text-underline-offset: 4px; }
+.vb-w9d .vb-w9d__shop-link:hover { color: #65216b; }
+.vb-w9d .vb-w9d__catalog-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 52px; padding: 14px 25px; border-radius: 100px; background: #7d2f85; color: #fff; font-size: 16px; font-weight: 500; }
+.vb-w9d .vb-w9d__catalog-link:hover { background: #65216b; }
