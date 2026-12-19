@@ -1,15 +1,45 @@
 {
-    "title":  "Агробиовит Майсконтроль",
-    "slug":  "maiskontrol",
-    "summary":  "Биопрепарат для защиты участка от грызунов.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/maiskontrol.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/maiskontrol/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Майсконтроль",
+  "slug": "maiskontrol",
+  "summary": "Бактериальное средство от мышевидных грызунов.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/maiskontrol.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/maiskontrol/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "«Майсконтроль» входит в линейку «Агробиовит». На странице представлены две формы выпуска: готовая зерновая приманка и жидкая форма (Ж)."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Дой-пак · 300 г"
+    }
+  ],
+  "composition": [
+    "Готовая приманка содержит бактериальный компонент. Основа приманки — зёрна пшеницы, согласно маркировке дой-пака.",
+    "Сведения о зерновой основе относятся к готовой приманке 300 г."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления. Условия хранения указаны на упаковке.",
+    "ООО «Аргенса», Краснодар."
+  ],
+  "safety": "",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": false
+  }
 }
