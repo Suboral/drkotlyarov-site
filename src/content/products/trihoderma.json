@@ -1,15 +1,51 @@
 {
-    "title":  "Агробиовит Триходерма концентрат 5.0",
-    "slug":  "trihoderma",
-    "summary":  "Биологический препарат на основе пяти штаммов триходермы для защиты растений и ухода за почвой.",
-    "category":  "От болезней",
-    "categoryKey":  "disease",
-    "image":  "/img/products/trihoderma.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/trihoderma/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Триходерма концентрат 5.0",
+  "slug": "trihoderma",
+  "summary": "Биологический препарат на основе пяти штаммов триходермы для защиты растений и ухода за почвой.",
+  "category": "От болезней",
+  "categoryKey": "disease",
+  "image": "/img/products/trihoderma.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/trihoderma/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Для всех культурных растений и почвы."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Trichoderma harzianum, Trichoderma viride, Trichoderma asperellum, Trichoderma reesei, Trichoderma longibrachiatum",
+    "По этикеткам в составе также компоненты питательной среды. Титр — 1 × 10 8 КОЕ/г."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Храните отдельно от продуктов, лекарств и кормов, в месте, недоступном для детей и животных.",
+    "Саше-пакет 20 г · Дой-пак"
+  ],
+  "safety": "Класс опасности по этикетке — 4 (малоопасное вещество). Используйте рабочую одежду, перчатки и защитные очки. После работы вымойте руки и лицо с мылом.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
