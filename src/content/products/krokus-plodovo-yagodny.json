@@ -1,15 +1,49 @@
 {
-    "title":  "Крокус Плодово-ягодный",
-    "slug":  "krokus-plodovo-yagodny",
-    "summary":  "Средство для ухода за плодовыми и ягодными культурами.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/krokus-plodovo-yagodny.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/krokus-plodovo-yagodny/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Крокус Плодово-ягодный",
+  "slug": "krokus-plodovo-yagodny",
+  "summary": "Средство для ухода за плодовыми и ягодными культурами.",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/krokus-plodovo-yagodny.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/krokus-plodovo-yagodny/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Для плодовых, ягодных и орехоплодных культур открытого и закрытого грунта."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 10 мл"
+    },
+    {
+      "label": "Флакон 100 мл"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Комплекс аминокислот и экзогенных клеточных метаболитов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в тёмном месте при температуре от +1 до +20 °C.",
+    "Саше-пакет 10 мл · Флакон 100 мл"
+  ],
+  "safety": "Меры предосторожности указаны на этикетке препарата.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
