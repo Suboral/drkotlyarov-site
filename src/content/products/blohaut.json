@@ -1,15 +1,49 @@
 {
-    "title":  "Агробиовит БлохАут",
-    "slug":  "blohaut",
-    "summary":  "Средство против блох.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/blohaut.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/blohaut/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит БлохАут",
+  "slug": "blohaut",
+  "summary": "Средство против блох.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/blohaut.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/blohaut/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Для будок, вольеров, лежанок и других поверхностей в местах содержания животных."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Четыре микроорганизма (грибы и бактерии) и продукты их жизнедеятельности, в том числе ферменты, аминокислоты и полисахариды."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Саше-пакет 20 г · Дой-пак"
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
