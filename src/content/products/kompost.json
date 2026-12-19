@@ -1,15 +1,44 @@
 {
-    "title":  "Агробиовит Компост",
-    "slug":  "kompost",
-    "summary":  "Биопрепарат для компостирования растительных остатков.",
-    "category":  "Почва и участок",
-    "categoryKey":  "soil",
-    "image":  "/img/products/kompost.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/kompost/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Компост",
+  "slug": "kompost",
+  "summary": "Биопрепарат, который ускоряет созревание компоста из растительных остатков, пищевых отходов, навоза и помёта.",
+  "category": "Почва и участок",
+  "categoryKey": "soil",
+  "image": "/img/products/kompost.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/kompost/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак 300 г"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Триходерма, Азотобактер, Bacillus megaterium, Bacillus subtilis",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Храните в плотно закрытой упаковке в тёмном месте при 0…+35 °C, отдельно от продуктов, лекарств и кормов, вне доступа детей и животных.",
+    "Саше-пакет 20 г · Дой-пак 300 г"
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
