@@ -6,6 +6,7 @@ const {
   description = "Средства для защиты, питания и роста растений. Каталог препаратов и схемы ухода.",
 } = Astro.props;
 
+const path = Astro.url.pathname;
 const navLinks = [
   { href: "/#catalog", label: "Препараты" },
   { href: "/#care", label: "Схемы ухода" },
@@ -32,7 +33,7 @@ const navLinks = [
           <img src="/img/adk-horizontal.svg" alt="Аптека доктора Котлярова" width="350" height="100" />
         </a>
         <nav class="vb-n4k__nav" aria-label="Основная навигация">
-          {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+          {navLinks.map((l) => <a href={l.href} class={path === "/preparaty/" && l.href.includes("catalog") ? "is-active" : undefined}>{l.label}</a>)}
         </nav>
         <a class="vb-n4k__button t-btnflex t-btnflex_md vb-n4k__buy" href="/#buy">
           <span class="t-btnflex__text">Где купить</span>
