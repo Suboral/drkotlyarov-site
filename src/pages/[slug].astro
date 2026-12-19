@@ -91,7 +91,7 @@ const hasReference = showComposition || showCompatibility || showStorage || show
               <div class="pack-options vb-g8m__pack-options" role="group" aria-labelledby="vb-g8m-pack-caption">
                 {packs.map((p, i) => (
                   <button type="button" data-pack={i} aria-pressed={i === 0 ? "true" : "false"}>
-                    <img src={p.img} alt="" />
+                    {p.img && <img src={p.img} alt="" />}
                     <span>{p.label}</span>
                   </button>
                 ))}
