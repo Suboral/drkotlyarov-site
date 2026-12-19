@@ -1,15 +1,48 @@
 {
-    "title":  "Крокет Прогресс",
-    "slug":  "kroket-progress",
-    "summary":  "Микроудобрение для опрыскивания на начальных этапах роста растений.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/kroket-progress.webp",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/kroket-progress/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Крокет Прогресс",
+  "slug": "kroket-progress",
+  "summary": "Микроудобрение для опрыскивания на начальных этапах роста растений.",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/kroket-progress.webp",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/kroket-progress/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Культуры Овощные, плодовые, ягодные, зеленные и декоративные культуры, виноград. Когда применять Подкормку применяют на этапах от обработки семян до цветения. Овощные Плодовые Ягодные Зеленные Что даёт подкормка Рост молодых растений Поддерживает развитие на начальных этапах роста."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Флакон 100 мл"
+    },
+    {
+      "label": "Флакон 200 мл"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "NPK 27–0–2 по этикетке.",
+    "Содержание макро- и микроэлементов приведено ниже."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления в невскрытой заводской упаковке."
+  ],
+  "safety": "",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": false
+  }
 }
