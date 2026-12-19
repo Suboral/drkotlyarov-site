@@ -1,15 +1,49 @@
 {
-    "title":  "Агробиовит Почвактив",
-    "slug":  "pochvaktiv",
-    "summary":  "Биопрепарат для обработки почвы.",
-    "category":  "Почва и участок",
-    "categoryKey":  "soil",
-    "image":  "/img/products/pochvaktiv.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/pochvaktiv/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Почвактив",
+  "slug": "pochvaktiv",
+  "summary": "Биоактиватор для почвы и субстратов.",
+  "category": "Почва и участок",
+  "categoryKey": "soil",
+  "image": "/img/products/pochvaktiv.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/pochvaktiv/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Комплекс из четырёх микроорганизмов для обработки почвы при подготовке грядок и уходе за растениями."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Триходерма, Азотобактер, Bacillus megaterium, Bacillus subtilis",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Храните в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C, отдельно от продуктов, лекарств и кормов, вне доступа детей и животных.",
+    "Саше-пакет 20 г · Дой-пак"
+  ],
+  "safety": "По этикеткам препарат относится к 4-му классу опасности (малоопасное вещество). При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
