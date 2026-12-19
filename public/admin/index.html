@@ -8,6 +8,38 @@
     <link rel="icon" href="/img/adk-badge-v2.svg" type="image/svg+xml" />
   </head>
   <body>
+    <!--
+      Полифил crypto.randomUUID.
+      Decap CMS вызывает crypto.randomUUID(), но этот метод браузер даёт
+      только в безопасном контексте (HTTPS или localhost). Тестовый сайт
+      открывается по HTTP, поэтому метода нет и CMS падает с ошибкой
+      «crypto.randomUUID is not a function».
+      После переезда на HTTPS полифил безвреден: он ничего не делает,
+      если метод уже есть.
+    -->
+    <script>
+      if (!(window.crypto && typeof window.crypto.randomUUID === "function")) {
+        var c = window.crypto || (window.crypto = {});
+        c.randomUUID = function () {
+          var b = new Uint8Array(16);
+          if (c.getRandomValues) {
+            c.getRandomValues(b);
+          } else {
+            for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+          }
+          b[6] = (b[6] & 0x0f) | 0x40;
+          b[8] = (b[8] & 0x3f) | 0x80;
+          var h = [];
+          for (var j = 0; j < 16; j++) h.push((b[j] + 0x100).toString(16).slice(1));
+          return (
+            h.slice(0, 4).join("") + "-" + h.slice(4, 6).join("") + "-" +
+            h.slice(6, 8).join("") + "-" + h.slice(8, 10).join("") + "-" +
+            h.slice(10, 16).join("")
+          );
+        };
+      }
+    </script>
+
     <!-- Decap CMS. Вход через Decap Turbo (GitHub App). -->
     <script src="https://unpkg.com/decap-cms@^3.17.0/dist/decap-cms.js"></script>
   </body>
