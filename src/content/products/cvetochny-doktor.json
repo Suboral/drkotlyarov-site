@@ -1,15 +1,43 @@
 {
-    "title":  "Агробиовит Цветочный доктор",
-    "slug":  "cvetochny-doktor",
-    "summary":  "Биозащита цветочных культур от болезней.",
-    "category":  "От болезней",
-    "categoryKey":  "disease",
-    "image":  "/img/products/cvetochny-doktor.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/cvetochny-doktor/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Цветочный доктор",
+  "slug": "cvetochny-doktor",
+  "summary": "Биопрепарат для профилактики грибных и бактериальных болезней цветов.",
+  "category": "От болезней",
+  "categoryKey": "disease",
+  "image": "/img/products/cvetochny-doktor.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/cvetochny-doktor/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Псевдомонас, Триходерма, Азотобактер, Bacillus subtilis",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C."
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
