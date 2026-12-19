@@ -1,15 +1,41 @@
 {
-    "title":  "Крокет Эволют",
-    "slug":  "kroket-evolut",
-    "summary":  "Микроудобрение для фазы плодоношения.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/kroket-evolut.webp",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/kroket-evolut/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Крокет Эволют",
+  "slug": "kroket-evolut",
+  "summary": "Микроудобрение для опрыскивания в фазе плодоношения",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/kroket-evolut.webp",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/kroket-evolut/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Флакон 100 мл"
+    },
+    {
+      "label": "Флакон 200 мл"
+    }
+  ],
+  "composition": [
+    "NPK 26–0–3 по этикетке. Содержание макро- и микроэлементов приведено ниже."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления в невскрытой заводской упаковке.",
+    "Условия В тёмном месте, в герметичной заводской упаковке Температура От +4 до +35 °C Упаковка Флаконы 100 и 200 мл."
+  ],
+  "safety": "Класс опасности — 4 (малоопасное вещество). Перед применением прочитайте этикетку. При работе используйте рабочую одежду, перчатки и защитные очки, соблюдайте личную гигиену. Храните отдельно от лекарств, пищевых продуктов и кормов, в месте, недоступном для детей и животных.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
