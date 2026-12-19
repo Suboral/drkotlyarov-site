@@ -39,15 +39,39 @@ const symptoms = product.symptoms?.items?.length ? product.symptoms : null;
 const benefits: string[] = Array.isArray(product.benefits) ? product.benefits : [];
 const compatibility: { status: string; icon: string; text: string }[] = Array.isArray(product.compatibility) ? product.compatibility : [];
 
-const hasAbout = crops.length > 0 || diseases || action || symptoms || benefits.length > 0;
 const labels: { href: string; label: string }[] = Array.isArray(product.labels) ? product.labels : [];
 const usageFacts: { title: string; text: string }[] = Array.isArray(product.usageFacts) ? product.usageFacts : [];
 const scheduleFacts: { strong?: string; text: string }[] = Array.isArray(product.scheduleFacts) ? product.scheduleFacts : [];
-const hasUsage = usage.length > 0 || notes.length > 0 || labels.length > 0 || usageFacts.length > 0;
 const composition: string[] = Array.isArray(product.composition) ? product.composition : [];
 const storage: string[] = Array.isArray(product.storage) ? product.storage : [];
 const safety: string = product.safety ?? "";
-const hasReference = compatibility.length > 0 || composition.length > 0 || storage.length > 0 || safety;
+const bees: string = product.bees ?? "";
+// ------------------------------------------------------------------
+// Флажки блоков. Единственный шаблон карточки: редактор в CMS
+// включает и выключает секции через show.<block>.
+// show: true  — блок включён (если есть данные)
+// show: false — блок выключен
+// show не задан — блок показывается, когда в нём есть данные
+// ------------------------------------------------------------------
+const showIn = product.show ?? {};
+const showBlock = (key: string, hasData: boolean): boolean => {
+  if (showIn[key] === false) return false;
+  return hasData;
+};
+const showAbout = showBlock("about", !!(crops.length || diseases || action));
+const showSymptoms = showBlock("symptoms", !!symptoms);
+const showBenefits = showBlock("benefits", benefits.length > 0);
+const showAction = showBlock("action", !!action);
+const showUsage = showBlock("usage", usage.length > 0 || notes.length > 0);
+const showSchedule = showBlock("schedule", scheduleFacts.length > 0);
+const showComposition = showBlock("composition", composition.length > 0);
+const showCompatibility = showBlock("compatibility", compatibility.length > 0);
+const showStorage = showBlock("storage", storage.length > 0);
+const showSafety = showBlock("safety", !!safety);
+
+const hasAbout = showAbout || showSymptoms || showBenefits || showAction;
+const hasUsageSection = showUsage || showSchedule;
+const hasReference = showComposition || showCompatibility || showStorage || showSafety;
 ---
 
 <BaseLayout title={`${product.title} — Аптека доктора Котлярова`} description={product.summary}>
@@ -106,7 +130,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
           <a class="purchase" id="wildberries" href={product.wb_url ?? "https://www.wildberries.ru/"} target="_blank" rel="noopener noreferrer">
             Купить на Wildberries <span aria-hidden="true">↗</span>
           </a>
-          {hasUsage && <a class="jump" href="#apply">Как применять ↓</a>}
+          {hasUsageSection && <a class="jump" href="#apply">Как применять ↓</a>}
         </div>
       </section>
     </div>
@@ -117,7 +141,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
     <div class="wrap">
       <nav class="sections" aria-label="Разделы страницы">
         {hasAbout && <a href="#about">О препарате</a>}
-        {hasUsage && <a href="#apply">Применение</a>}
+        {hasUsageSection && <a href="#apply">Применение</a>}
         {hasReference && <a href="#composition">Состав и хранение</a>}
       </nav>
     </div>
@@ -130,7 +154,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
         <section class="section about" id="about" aria-labelledby="about-title">
           <h2 id="about-title">Для каких растений и от каких болезней</h2>
           <dl>
-            {crops.length > 0 && (
+            {showAbout && crops.length > 0 && (
               <div>
                 <dt>Культуры</dt>
                 <dd>
@@ -140,20 +164,20 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
                 </dd>
               </div>
             )}
-            {diseases && (
+            {showAbout && diseases && (
               <div>
                 <dt>Болезни</dt>
                 <dd>{diseases}</dd>
               </div>
             )}
           </dl>
-          {action && (
+          {showAction && action && (
             <p class="action-description">
               <strong>Как действует.</strong> {action}
             </p>
           )}
 
-          {symptoms && (
+          {showSymptoms && symptoms && (
             <section class="vb-b4o__symptoms" aria-labelledby="vb-b4o-symptoms-title">
               <h3 id="vb-b4o-symptoms-title">{symptoms.title}</h3>
               <div class="vb-b4o__symptom-photos">
@@ -167,7 +191,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
             </section>
           )}
 
-          {benefits.length > 0 && (
+          {showBenefits && benefits.length > 0 && (
             <div class="benefits">
               <h3>Преимущества</h3>
               <ul role="list">
@@ -210,7 +234,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
   )}
 
   <!-- ============ Приготовление и применение ============ -->
-  {hasUsage && (
+  {hasUsageSection && (
     <section class="vb-r7a" id="vb-r7a-apply" aria-labelledby="apply-title">
       <div class="wrap">
         <section class="section guide" id="apply" aria-labelledby="apply-title">
@@ -227,7 +251,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
           </div>
           {notes.map((n) => <p class="guide-note" set:html={n} />)}
 
-          {scheduleFacts.length > 0 && (
+          {showSchedule && scheduleFacts.length > 0 && (
             <section class="vb-r7a__usage-facts">
               <h3>График и условия применения</h3>
               <ul role="list">
@@ -260,7 +284,7 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
           <div class="adk-reference adk-reference__body" data-adk-reference="common">
             <h2 id="reference-title">Совместимость, состав и хранение</h2>
             <div class="adk-reference__columns">
-              {compatibility.length > 0 && (
+              {showCompatibility && compatibility.length > 0 && (
                 <section id="compatibility" aria-labelledby="adk-reference-compatibility">
                   <h3 id="adk-reference-compatibility">Совместимость</h3>
                   <ul role="list" class="adk-reference__compat">
@@ -276,25 +300,26 @@ const hasReference = compatibility.length > 0 || composition.length > 0 || stora
                   </ul>
                 </section>
               )}
-              {composition.length > 0 && (
+              {showComposition && composition.length > 0 && (
                 <section aria-labelledby="adk-reference-ingredients">
                   <h3 id="adk-reference-ingredients">Состав</h3>
                   {composition.map((p) => <p set:html={p} />)}
                 </section>
               )}
             </div>
-            {(storage.length > 0 || safety) && (
+            {((showStorage && storage.length > 0) || (showSafety && safety)) && (
               <div class="adk-reference__columns adk-reference__secondary">
-                {storage.length > 0 && (
+                {showStorage && storage.length > 0 && (
                   <section id="storage" aria-labelledby="adk-reference-storage">
                     <h3 id="adk-reference-storage">Хранение</h3>
                     {storage.map((p) => <p set:html={p} />)}
                   </section>
                 )}
-                {safety && (
+                {showSafety && safety && (
                   <section id="adk-reference-precautions" aria-labelledby="adk-reference-safety">
                     <h3 id="adk-reference-safety">Меры предосторожности</h3>
                     <p set:html={safety} />
+                    {bees && <p class="bees-note" set:html={bees} />}
                   </section>
                 )}
               </div>
