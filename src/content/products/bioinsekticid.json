@@ -1,15 +1,45 @@
 {
-    "title":  "Агробиовит Биоинсектицид",
-    "slug":  "bioinsekticid",
-    "summary":  "Биопрепарат для защиты растений от насекомых-вредителей.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/bioinsekticid.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/bioinsekticid/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Биоинсектицид",
+  "slug": "bioinsekticid",
+  "summary": "Биопрепарат для защиты садовых и огородных культур от вредных насекомых и растительноядных клещей.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/bioinsekticid.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/bioinsekticid/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак 150 г"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Боверия, Метаризиум, Bacillus thuringiensis, Леканициллиум",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Храните в плотно закрытой упаковке в тёмном месте при 0…+35 °C, отдельно от продуктов, лекарств и кормов, вне доступа детей и животных.",
+    "Саше-пакет 20 г · Дой-пак 150 г"
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
