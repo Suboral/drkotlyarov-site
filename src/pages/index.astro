@@ -155,7 +155,6 @@ const WB_SHOP_URL = "https://www.wildberries.ru/catalog/0/search.aspx?search=%D0
     </header>
     <div class="vb-c3s__lanes" role="group" aria-label="Фотографии культур">
       <div class="vb-c3s__lane"><div class="vb-c3s__track"></div></div>
-      <div class="vb-c3s__lane"><div class="vb-c3s__track"></div></div>
     </div>
     <div class="vb-c3s__wrap vb-c3s__footer">
       <details class="vb-c3s__guides">
@@ -322,9 +321,10 @@ const WB_SHOP_URL = "https://www.wildberries.ru/catalog/0/search.aspx?search=%D0
     veg: ['Овощи и зелень', ['krokus-ovoschnoy','kroket-progress','kroket-kalibor']],
     melon: ['Бахчевые', ['kroket-progress','plodovyaz']]
   };
+  // Один ряд (правка по ТЗ): все культуры в одной ленте.
   const rowOrder = [
-    [0,8,2,1,9,7,3,11,5,10,4,12,6,13,15,14,16,43,17,45,46,37,38],
-    [18,19,20,23,35,22,25,21,27,33,26,24,28,36,29,30,31,32,34,39,40,41,42,44,47,48]
+    [0,8,2,1,9,7,3,11,5,10,4,12,6,13,15,14,16,43,17,45,46,37,38,
+     18,19,20,23,35,22,25,21,27,33,26,24,28,36,29,30,31,32,34,39,40,41,42,44,47,48]
   ];
   const lanes = [...root.querySelectorAll('.vb-c3s__lane')];
   const laneArea = root.querySelector('.vb-c3s__lanes');
