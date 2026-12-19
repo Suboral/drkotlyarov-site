@@ -997,3 +997,17 @@
  .adk-reference[data-adk-reference] .adk-reference__columns img:not(.adk-reference__icon){max-width:100%;height:auto}
  @media(max-width:480px){.adk-reference[data-adk-reference].adk-reference__body{border-radius:16px}}
 
+
+/* --- Правка по ТЗ: «Как действует» — один из крупнейших блоков --- */
+.action-description {
+  margin-top: 22px;
+  max-width: 79ch;
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.6;
+}
+.action-description strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(21px, 2vw, 27px);
+  color: #183d2a;
+}
