@@ -1,15 +1,49 @@
 {
-    "title":  "Агробиовит Смержук",
-    "slug":  "smerzhuk",
-    "summary":  "Биозащита от колорадского жука.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/smerzhuk.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/smerzhuk/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Смержук",
+  "slug": "smerzhuk",
+  "summary": "Биопрепарат против яйцекладок и личинок колорадского жука.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/smerzhuk.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/smerzhuk/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "«Смержук» применяют для защиты картофеля от колорадского жука. В составе — четыре микроорганизма и продукты их жизнедеятельности."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак 100 г"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Боверия, Метаризиум, Bacillus thuringiensis, Леканициллиум",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Храните в тёмном месте в герметичной упаковке при температуре от 0 до +35 °C, отдельно от продуктов, лекарств и кормов, вне доступа детей и животных.",
+    "Саше-пакет 20 г · Дой-пак 100 г"
+  ],
+  "safety": "На этикетках указан 4-й класс опасности (малоопасное вещество). При обработке используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
