@@ -1,15 +1,46 @@
 {
-    "title":  "Плодовяз",
-    "slug":  "plodovyaz",
-    "summary":  "Регулятор роста растений.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/plodovyaz.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/plodovyaz/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Плодовяз",
+  "slug": "plodovyaz",
+  "summary": "Регулятор роста для семян, рассады и плодоносящих растений.",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/plodovyaz.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/plodovyaz/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "«Плодовяз» — регулятор роста растений на основе фуролана."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Флакон 50 мл"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Действующее вещество — фуролан. В составе также изопропиловый спирт."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления в невскрытой заводской упаковке.",
+    "Храните при температуре от −20 до +30 °C.",
+    "Флакон 50 мл"
+  ],
+  "safety": "Класс опасности препарата по этикетке — 3 (умеренно опасный). Для пчёл — класс 3 (малоопасный). При обработке используйте рабочую одежду, перчатки и защитные очки.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
