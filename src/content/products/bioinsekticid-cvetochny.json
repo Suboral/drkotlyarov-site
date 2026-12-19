@@ -1,15 +1,50 @@
 {
-    "title":  "Агробиовит Биоинсектицид Цветочный",
-    "slug":  "bioinsekticid-cvetochny",
-    "summary":  "Биозащита цветочных и декоративных растений от вредителей.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/bioinsekticid-cvetochny.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/bioinsekticid-cvetochny/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Биоинсектицид Цветочный",
+  "slug": "bioinsekticid-cvetochny",
+  "summary": "Биозащита цветочных и декоративных растений от вредителей.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/bioinsekticid-cvetochny.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/bioinsekticid-cvetochny/"
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "heading": "О препарате",
+      "text": "Для розоцветных, астровых, лилейных, орхидных и гортензиевых."
+    }
+  ],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Beauveria bassiana, Metarhizium anisopliae, Lecanicillium lecanii, Bacillus thuringiensis",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Саше-пакет 20 г · Дой-пак"
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
