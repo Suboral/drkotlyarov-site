@@ -1,15 +1,43 @@
 {
-    "title":  "Агробиовит ХвойИнсект",
-    "slug":  "hvoinsect",
-    "summary":  "Биозащита хвойных растений от вредителей.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/hvoinsect.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/hvoinsect/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит ХвойИнсект",
+  "slug": "hvoinsect",
+  "summary": "Биопрепарат против насекомых-вредителей и клещей на хвойных растениях.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/hvoinsect.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/hvoinsect/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Боверия, Метаризиум, Bacillus thuringiensis, Вертициллиум",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C."
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
