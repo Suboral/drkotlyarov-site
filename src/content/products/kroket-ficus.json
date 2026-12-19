@@ -1,15 +1,43 @@
 {
-    "title":  "Крокет для фикусов и пальм",
-    "slug":  "kroket-ficus",
-    "summary":  "Микроудобрение для фикусов и пальм.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/kroket-ficus.webp",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/kroket-ficus/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Крокет для фикусов и пальм",
+  "slug": "kroket-ficus",
+  "summary": "Микроудобрение для питания, роста и развития листьев фикусов и пальм.",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/kroket-ficus.webp",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/kroket-ficus/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "100 мл"
+    },
+    {
+      "label": "200 мл"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Микроорганизмы — 1 × 10 7 КОЕ/г."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления в невскрытой заводской упаковке.",
+    "Хранить в тёмном месте при температуре от +4 до +35 °C.",
+    "Флаконы 100 и 200 мл."
+  ],
+  "safety": "Класс опасности по этикетке — 4 (малоопасное вещество). Используйте рабочую одежду, перчатки и защитные очки. После работы вымойте руки и лицо с мылом.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
