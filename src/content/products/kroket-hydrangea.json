@@ -1,15 +1,33 @@
 {
-    "title":  "Крокет для гортензий",
-    "slug":  "kroket-hydrangea",
-    "summary":  "Микроудобрение для гортензий.",
-    "category":  "Питание и рост",
-    "categoryKey":  "nutrition",
-    "image":  "/img/products/kroket-hydrangea.webp",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/kroket-hydrangea/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Крокет для гортензий",
+  "slug": "kroket-hydrangea",
+  "summary": "Микроудобрение для питания, роста и цветения гортензий",
+  "category": "Питание и рост",
+  "categoryKey": "nutrition",
+  "image": "/img/products/kroket-hydrangea.webp",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/kroket-hydrangea/"
+  ],
+  "sections": [],
+  "composition": [
+    "Азот 16,8 % Фосфор 13 % Калий 12 % Кремний 5,1 % Аминокислоты 2,11 % Магний 1,69 % Цинк 1,26 % Медь 1,24 % Бор 0,9 % Сера 0,74 % Молибден 0,71 % Микроорганизмы Титр 1 × 10⁷ КОЕ/г"
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Условия В тёмном месте, в герметичной заводской упаковке Температура От +4 до +35 °C"
+  ],
+  "safety": "Класс опасности — 4 (малоопасное вещество). Перед применением прочитайте этикетку. При работе используйте рабочую одежду, перчатки и защитные очки, соблюдайте личную гигиену. Храните отдельно от лекарств, пищевых продуктов и кормов, в месте, недоступном для детей и животных.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
