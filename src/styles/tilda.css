@@ -468,3 +468,7 @@ body [class^="vb-"][class*="__wrap"]{width:min(1420px,calc(100% - clamp(32px,6%,
 .vb-w9d .vb-w9d__shop-link:hover { color: #65216b; }
 .vb-w9d .vb-w9d__catalog-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 52px; padding: 14px 25px; border-radius: 100px; background: #7d2f85; color: #fff; font-size: 16px; font-weight: 500; }
 .vb-w9d .vb-w9d__catalog-link:hover { background: #65216b; }
+/* --- Шапка: активный пункт и выравнивание меню (правки по ТЗ) --- */
+.vb-n4k .vb-n4k__nav a.is-active { background: #315640; color: #fff; }
+.vb-n4k .vb-n4k__nav { margin-inline: auto; }
+.vb-n4k .vb-n4k__buy { margin-left: auto; }
