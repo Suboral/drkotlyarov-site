@@ -1,15 +1,44 @@
 {
-    "title":  "Агробиовит Овощной",
-    "slug":  "agrobiovit-ovoschnoy",
-    "summary":  "Биозащита овощных культур от болезней.",
-    "category":  "От болезней",
-    "categoryKey":  "disease",
-    "image":  "/img/products/agrobiovit-ovoschnoy.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/agrobiovit-ovoschnoy/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Овощной",
+  "slug": "agrobiovit-ovoschnoy",
+  "summary": "Биозащита овощных культур от болезней.",
+  "category": "От болезней",
+  "categoryKey": "disease",
+  "image": "/img/products/agrobiovit-ovoschnoy.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/agrobiovit-ovoschnoy/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Bacillus subtilis, Триходерма, Азотобактер, Псевдомонада",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Храните закрытую упаковку в тёмном месте при температуре от 0 до +35 °C."
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
