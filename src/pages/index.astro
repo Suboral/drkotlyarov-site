@@ -4,16 +4,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 // Разметка секций повторяет эталон drkotlyarov.tilda.ws дословно.
 // Отличия только там, где данные должны приходить из контента.
 
+// Топ культур в селекторе (по замечанию из ТЗ): томат, огурец, картофель,
+// зелень, клубника, малина, яблоня и груша, цветы.
 const cultures = [
   { label: "Томат", slug: "tomato" },
   { label: "Огурец", slug: "cucumber" },
   { label: "Картофель", slug: "potato" },
-  { label: "Капуста", slug: "cabbage" },
-  { label: "Плодовые деревья", slug: "fruit" },
-  { label: "Яблони и груши", slug: "orchard" },
-  { label: "Ягодные культуры", slug: "berries" },
+  { label: "Зелень", slug: "greens" },
   { label: "Клубника", slug: "strawberry" },
-  { label: "Цветы и домашние растения", slug: "flowers" },
+  { label: "Малина", slug: "raspberry" },
+  { label: "Яблоня и груша", slug: "orchard" },
+  { label: "Цветы", slug: "flowers" },
 ];
 
 
@@ -49,12 +50,7 @@ const stages = [
   },
 ];
 
-const tasks = [
-  { title: "Защитить от болезней", text: "Средства для профилактики и защиты растений.", href: "/preparaty/?category=disease", img: "/img/task-disease.webp", n: 1 },
-  { title: "Справиться с вредителями", text: "Решения против насекомых-вредителей.", href: "/preparaty/?category=pests", img: "/img/task-pests.webp", n: 2 },
-  { title: "Поддержать рост и урожай", text: "Питание растений на разных этапах развития.", href: "/preparaty/?category=nutrition", img: "/img/task-nutrition.webp", n: 3 },
-  { title: "Наладить уход", text: "Начните с выбора культуры и препарата.", href: "/preparaty/", img: "/img/task-care.webp", n: 4 },
-];
+
 
 const featured = [
   { title: "Агробиовит PROмидор", category: "От болезней", text: "Защита томатов и других паслёновых от болезней.", href: "/promidor/", img: "/img/promidor.png" },
@@ -63,10 +59,11 @@ const featured = [
 ];
 
 const buySteps = [
-  { title: "Найдите свой препарат", text: "Выберите задачу или культуру и прочитайте описание." },
-  { title: "Откройте Wildberries", text: "Перейдите к поиску препарата по названию." },
+  { title: "Найдите нужный препарат", text: "Выберите задачу или культуру и прочитайте описание." },
+  { title: "Откройте официальный магазин АДК на Wildberries", text: "Перейдите по ссылке в магазин Аптеки доктора Котлярова." },
   { title: "Проверьте и оформите заказ", text: "Сверьте название, упаковку и фасовку перед покупкой." },
 ];
+const WB_SHOP_URL = "https://www.wildberries.ru/catalog/0/search.aspx?search=%D0%90%D0%BF%D1%82%D0%B5%D0%BA%D0%B0%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%D0%B0%20%D0%9A%D0%BE%D1%82%D0%BB%D1%8F%D1%80%D0%BE%D0%B2%D0%B0";
 ---
 
 <BaseLayout>
@@ -211,7 +208,7 @@ const buySteps = [
           <h2 id="vb-s6b-title" tabindex="-1">Уход за томатами по этапам</h2>
           <p class="vb-s6b__intro">От подготовки почвы до созревания плодов.</p>
         </div>
-        <a class="vb-s6b__guide-link" href="/guides/">Общая схема ухода <span aria-hidden="true">→</span></a>
+        <a class="vb-s6b__guide-link" href="/guides/">Все схемы ухода <span aria-hidden="true">→</span></a>
       </header>
       <div class="vb-s6b__tabs" role="tablist" aria-label="Этапы ухода за томатами" data-stages>
         {stages.map((s, i) => (
@@ -240,30 +237,6 @@ const buySteps = [
             Дозировку, сроки и ограничения смотрите в инструкции к препарату. Совместимость средств проверяйте перед смешиванием.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Что нужно вашим растениям? ============ -->
-  <section id="vb-q2m-tasks" class="vb-q2m" aria-labelledby="vb-q2m-title">
-    <div class="vb-q2m__wrap vb-q2m__layout">
-      <div class="vb-q2m__intro">
-        <h2 id="vb-q2m-title" class="vb-q2m__heading">Что нужно вашим растениям?</h2>
-        <p class="vb-q2m__body">Выберите задачу, чтобы посмотреть подходящие препараты.</p>
-      </div>
-      <div class="vb-q2m__tasks">
-        {tasks.map((t) => (
-          <a class="vb-q2m__task" href={t.href} aria-labelledby={`vb-q2m-task-${t.n}`} aria-describedby={`vb-q2m-desc-${t.n}`}>
-            <div class="vb-q2m__media">
-              <img src={t.img} alt="" width="760" height="510" loading="lazy" decoding="async" />
-            </div>
-            <div class="vb-q2m__copy">
-              <h3 id={`vb-q2m-task-${t.n}`}>{t.title}</h3>
-              <p id={`vb-q2m-desc-${t.n}`}>{t.text}</p>
-              <div class="vb-q2m__link" aria-hidden="true">Выбрать средство <span>→</span></div>
-            </div>
-          </a>
-        ))}
       </div>
     </div>
   </section>
@@ -303,9 +276,8 @@ const buySteps = [
         <span class="vb-w9d__badge">Wildberries</span>
         <h2 id="vb-w9d-title" class="vb-w9d__heading">Выбирайте здесь.<br />Заказывайте привычно.</h2>
         <p>Доставка, оплата и получение заказа —<br />через Wildberries.</p>
-        <a class="vb-w9d__button t-btnflex t-btnflex_md" href="#catalog">
-          <span class="t-btnflex__text">Выбрать препарат</span>
-        </a>
+        <p><a class="vb-w9d__shop-link" href={WB_SHOP_URL} target="_blank" rel="noopener noreferrer">Официальный магазин АДК на Wildberries ↗</a></p>
+        <a class="vb-w9d__catalog-link" href="/preparaty/">Перейти в каталог препаратов →</a>
       </div>
       <ol class="vb-w9d__steps">
         {buySteps.map((s, i) => (
