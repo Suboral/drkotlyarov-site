@@ -1,15 +1,45 @@
 {
-    "title":  "Агробиовит Антижорка",
-    "slug":  "antizhorka",
-    "summary":  "Биопрепарат для защиты от плодожорки.",
-    "category":  "От вредителей",
-    "categoryKey":  "pests",
-    "image":  "/img/products/antizhorka.png",
-    "status":  "review",
-    "legacy_urls":  [
-                        "/shop/antizhorka/"
-                    ],
-    "sections":  [
-
-                 ]
+  "title": "Агробиовит Антижорка",
+  "slug": "antizhorka",
+  "summary": "Биопрепарат для защиты от плодожорки.",
+  "category": "От вредителей",
+  "categoryKey": "pests",
+  "image": "/img/products/antizhorka.png",
+  "status": "review",
+  "legacy_urls": [
+    "/shop/antizhorka/"
+  ],
+  "sections": [],
+  "packs": [
+    {
+      "label": "Саше-пакет 20 г"
+    },
+    {
+      "label": "Дой-пак"
+    }
+  ],
+  "gallery": null,
+  "composition": [
+    "Боверия, Метаризиум, Bacillus thuringiensis, Леканициллиум",
+    "В составе также продукты жизнедеятельности микроорганизмов."
+  ],
+  "storage": [
+    "Срок годности — 4 года с даты изготовления.",
+    "Хранить в герметичной упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "Храните в закрытой упаковке в тёмном месте при температуре от 0 до +35 °C.",
+    "При обработке используйте рабочую одежду, перчатки и защитные очки."
+  ],
+  "safety": "При работе используйте перчатки, защитные очки и рабочую одежду.",
+  "show": {
+    "about": false,
+    "action": false,
+    "symptoms": false,
+    "benefits": false,
+    "usage": false,
+    "schedule": false,
+    "compatibility": false,
+    "composition": true,
+    "storage": true,
+    "safety": true
+  }
 }
