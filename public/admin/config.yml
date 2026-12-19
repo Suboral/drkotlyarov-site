@@ -196,6 +196,23 @@ collections:
         field: { label: Текст, name: text, widget: text }
       - { label: Меры предосторожности, name: safety, widget: text, required: false }
 
+      # ---------- Флажки блоков карточки ----------
+      - label: Блоки карточки
+        name: show
+        widget: object
+        collapsed: false
+        hint: Снимите галочку, чтобы скрыть блок на странице. Если блок пустой, он и так не показывается.
+        fields:
+          - { label: О препарате (культуры и болезни), name: about, widget: boolean, default: true }
+          - { label: Как действует, name: action, widget: boolean, default: true }
+          - { label: Фото симптомов, name: symptoms, widget: boolean, default: true }
+          - { label: Преимущества, name: benefits, widget: boolean, default: true }
+          - { label: Применение, name: usage, widget: boolean, default: true }
+          - { label: График и условия, name: schedule, widget: boolean, default: true }
+          - { label: Совместимость, name: compatibility, widget: boolean, default: true }
+          - { label: Состав, name: composition, widget: boolean, default: true }
+          - { label: Хранение, name: storage, widget: boolean, default: true }
+          - { label: Меры предосторожности, name: safety, widget: boolean, default: true }
       # ---------- Гибкие секции ----------
       - label: Дополнительные разделы
         name: sections
